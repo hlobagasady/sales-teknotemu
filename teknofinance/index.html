@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeknoFinance — Aplikasi Keuangan Pribadi, Anggaran &amp; Target Tabungan</title>
+    <meta
+      name="description"
+      content="Catat pemasukan & pengeluaran dalam Rupiah, atur anggaran bulanan, pantau portofolio aset, dan capai target tabunganmu. Coba gratis 7 hari — tersedia Lisensi 1 Tahun Cloud dan Lifetime Lokal."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                DEFAULT: '#0B57D0',
+                dark: '#0842A0',
+                soft: '#EBF3FE',
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      .hero-gradient {
+        background: linear-gradient(155deg, #1d4ed8 0%, #0b57d0 50%, #0284c7 100%);
+      }
+      details > summary {
+        list-style: none;
+      }
+      details > summary::-webkit-details-marker {
+        display: none;
+      }
+      details[open] .faq-chevron {
+        transform: rotate(180deg);
+      }
+    </style>
+  </head>
+  <body class="bg-[#F4F7FB] text-slate-900 font-sans antialiased selection:bg-[#0B57D0]/20">
+    <!-- ============================================================
+         CONFIG — Cukup ubah 4 baris di bagian <script> paling bawah:
+         APP_URL, WHATSAPP_NUMBER, YEARLY_CHECKOUT_URL, LIFETIME_CHECKOUT_URL
+         ============================================================ -->
+
+    <!-- Promo Countdown Bar -->
+    <div class="bg-slate-900 text-white text-[11px] sm:text-xs font-semibold">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center">
+        <span class="inline-flex items-center gap-1.5 text-amber-300">
+          <i data-lucide="flame" class="w-3.5 h-3.5 shrink-0"></i>
+          PROMO HARI INI BERAKHIR DALAM:
+        </span>
+        <span class="inline-flex items-center gap-1 font-mono font-extrabold tabular-nums">
+          <span data-countdown="hours" class="px-1.5 py-0.5 rounded bg-white/15">00</span>
+          <span>:</span>
+          <span data-countdown="minutes" class="px-1.5 py-0.5 rounded bg-white/15">00</span>
+          <span>:</span>
+          <span data-countdown="seconds" class="px-1.5 py-0.5 rounded bg-white/15">00</span>
+        </span>
+        <a href="#paket" class="underline text-sky-300 hover:text-sky-200 ml-1">
+          Ambil Hemat 57% →
+        </a>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-lg border-b border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+        <a href="#" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight text-slate-900">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="wallet" class="w-5 h-5"></i>
+          </span>
+          <span>Tekno<span class="text-[#0B57D0]">Finance</span></span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#masalah" class="hover:text-[#0B57D0] transition">Fitur</a>
+          <a href="#hemat" class="hover:text-[#0B57D0] transition">Hemat Biaya</a>
+          <a href="#paket" class="hover:text-[#0B57D0] transition">Paket &amp; Harga</a>
+          <a href="#perbandingan" class="hover:text-[#0B57D0] transition">Perbandingan</a>
+          <a href="#faq" class="hover:text-[#0B57D0] transition">FAQ</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a
+            data-link="trial"
+            href="#order"
+            class="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-xs font-semibold text-[#0B57D0] bg-[#EBF3FE] hover:bg-[#dceafe] transition"
+          >
+            Coba Gratis 7 Hari
+          </a>
+          <a
+            href="#order"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white bg-[#0B57D0] hover:bg-[#0842A0] transition shadow-sm"
+          >
+            Pesan Sekarang
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-sky-300/20 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-5 py-16 md:py-24 grid lg:grid-cols-12 gap-12 items-center relative">
+        <div class="lg:col-span-7 space-y-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-semibold">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-300"></i>
+            100% Rupiah · Langsung Pakai dari HP &amp; Laptop
+          </span>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
+            Atur Keuangan Pribadi <span class="text-sky-200">Lebih Rapi</span>, Tanpa Ribet Excel.
+          </h1>
+
+          <p class="text-base sm:text-lg text-white/85 leading-relaxed max-w-2xl">
+            Gak perlu lagi bingung gaji habis ke mana. Catat pemasukan &amp; pengeluaran dalam hitungan detik, pantau anggaran bulanan, skor kesehatan finansial, hingga portofolio aset dalam satu aplikasi ringan.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a
+              data-link="trial"
+              href="#order"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#0842A0] font-bold text-sm shadow-lg hover:bg-slate-50 transition"
+            >
+              <i data-lucide="smartphone" class="w-4 h-4"></i>
+              Coba Gratis 7 Hari
+            </a>
+            <a
+              href="#paket"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm backdrop-blur-md transition"
+            >
+              Lihat Paket &amp; Harga
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-white/80">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300"></i>
+              Gratis 7 hari (fitur terbatas)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300"></i>
+              Bisa di-install seperti aplikasi HP (PWA)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-300"></i>
+              Aktivasi kode instan
+            </span>
+          </div>
+        </div>
+
+        <!-- Phone Mockup Preview -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-[330px] rounded-[36px] bg-white/12 p-2.5 border border-white/25 shadow-2xl backdrop-blur-md">
+            <div class="rounded-[28px] overflow-hidden bg-[#F4F7FB] text-slate-900">
+              <div class="hero-gradient p-5 text-white space-y-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-[11px] text-blue-100">Total Saldo Terpantau</p>
+                    <p class="text-2xl font-extrabold tabular-nums">Rp 16.950.000</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-400/25 text-emerald-100 text-[11px] font-bold">
+                    Skor 86
+                  </span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="p-2.5 rounded-2xl bg-white/15 backdrop-blur-xs">
+                    <p class="text-[10px] text-blue-100">Pemasukan</p>
+                    <p class="text-xs font-extrabold tabular-nums">Rp 8.500.000</p>
+                  </div>
+                  <div class="p-2.5 rounded-2xl bg-white/15 backdrop-blur-xs">
+                    <p class="text-[10px] text-blue-100">Pengeluaran</p>
+                    <p class="text-xs font-extrabold tabular-nums">Rp 4.120.000</p>
+                  </div>
+                </div>
+              </div>
+              <div class="p-4 space-y-2.5">
+                <div class="p-3 rounded-2xl bg-white shadow-sm flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold">Dana Darurat</p>
+                    <p class="text-[11px] text-[#0B57D0] font-semibold">Terkumpul 72% · Target Rp25jt</p>
+                  </div>
+                  <i data-lucide="shield-check" class="w-4 h-4 text-[#0B57D0]"></i>
+                </div>
+                <div class="p-3 rounded-2xl bg-white shadow-sm flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold">Anggaran Makan</p>
+                    <p class="text-[11px] text-emerald-600 font-semibold">Aman · Sisa Rp950.000</p>
+                  </div>
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+                </div>
+                <div class="p-3 rounded-2xl bg-white shadow-sm flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold">Portofolio Aset</p>
+                    <p class="text-[11px] text-emerald-600 font-semibold">Reksa Dana &amp; Emas · +8,7%</p>
+                  </div>
+                  <i data-lucide="trending-up" class="w-4 h-4 text-emerald-500"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Masalah -> Solusi Section -->
+    <section id="masalah" class="max-w-6xl mx-auto px-5 py-16 md:py-24 space-y-12">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#0B57D0]">
+          Masalah Finansial Sehari-hari
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+          Capek Tiap Akhir Bulan Bingung Uang Lari ke Mana?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600">
+          TeknoFinance dirancang supaya Anda bisa mencatat &amp; mengevaluasi keuangan pribadi dalam hitungan detik setiap hari.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-3xl bg-white border border-slate-200/70 shadow-sm space-y-3">
+          <span class="w-11 h-11 rounded-2xl bg-[#EBF3FE] text-[#0B57D0] flex items-center justify-center">
+            <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
+          </span>
+          <h3 class="font-bold text-sm">Catat Multi-Dompet Cepat</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Pisahkan saldo <strong>Rekening Bank</strong>, <strong>E-Wallet</strong>, dan <strong>Tunai</strong>. Transfer antar dompet otomatis menghitung saldo dengan akurat.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-white border border-slate-200/70 shadow-sm space-y-3">
+          <span class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <i data-lucide="pie-chart" class="w-5 h-5"></i>
+          </span>
+          <h3 class="font-bold text-sm">Kontrol Anggaran &amp; Analitik</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Atur batas pengeluaran per kategori dan lihat <strong>skor kesehatan finansial</strong> otomatis dari rasio tabunganmu bulan ini.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-white border border-slate-200/70 shadow-sm space-y-3">
+          <span class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <i data-lucide="target" class="w-5 h-5"></i>
+          </span>
+          <h3 class="font-bold text-sm">Target Tabungan &amp; Aset</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Pantau progres <strong>Dana Darurat</strong>, DP rumah, liburan, hingga nilai <strong>investasi Reksa Dana, Saham &amp; Emas</strong>.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-white border border-slate-200/70 shadow-sm space-y-3">
+          <span class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center">
+            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+          </span>
+          <h3 class="font-bold text-sm">Export CSV &amp; Backup Aman</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Unduh laporan transaksi ke <strong>Excel (CSV)</strong> kapan saja, plus simpan di <strong>Cloud</strong> atau <strong>Lokal</strong> lengkap dengan Backup/Restore JSON.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlight Hemat Biaya (Bulanan vs 1 Tahun vs Lifetime) -->
+    <section id="hemat" class="bg-white border-y border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-5 py-16 md:py-20 space-y-10">
+        <div class="text-center max-w-2xl mx-auto space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">
+            Hitungan Jujur 3 Tahun Pemakaian
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+            Lisensi Tahunan Lebih Hemat dari Bulanan.<br class="hidden sm:block" />
+            <span class="text-[#0B57D0]">Lifetime Jauh Lebih Hemat Lagi.</span>
+          </h2>
+          <p class="text-sm text-slate-600">
+            Banyak aplikasi keuangan di luar sana mematok langganan Rp29.000–49.000 setiap bulan. Lihat bedanya untuk jangka panjang:
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="p-6 rounded-3xl bg-[#F4F7FB] border border-slate-200/80 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">
+              Langganan App Bulanan
+            </p>
+            <p class="text-xs text-slate-500">Misal Rp29.000 / bulan × 36 bulan</p>
+            <p class="text-3xl font-extrabold text-slate-900 tabular-nums">Rp 1.044.000</p>
+            <div class="h-3 rounded-full bg-rose-200 overflow-hidden">
+              <div class="h-full w-full bg-rose-500 rounded-full"></div>
+            </div>
+            <p class="text-xs text-rose-600 font-semibold">
+              Paling mahal — harus bayar terus tiap bulan selama masih dipakai.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-[#EBF3FE]/70 border border-[#0B57D0]/25 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#0B57D0]">
+              TeknoFinance · Lisensi 1 Tahun
+            </p>
+            <p class="text-xs text-slate-600">
+              <span class="line-through text-slate-400">Rp349.000</span> Rp149.000 / tahun × 3 tahun
+            </p>
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <p class="text-3xl font-extrabold text-[#0842A0] tabular-nums">Rp 447.000</p>
+              <span class="text-sm font-semibold text-slate-400 line-through tabular-nums">Rp 1.047.000</span>
+            </div>
+            <div class="h-3 rounded-full bg-blue-100 overflow-hidden">
+              <div class="h-full w-[43%] bg-[#0B57D0] rounded-full"></div>
+            </div>
+            <p class="text-xs text-[#0842A0] font-semibold">
+              Hemat 57% dibanding langganan bulanan — sudah termasuk Cloud Sync!
+            </p>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-emerald-50 border border-emerald-200 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+              TeknoFinance · Lisensi Lifetime
+            </p>
+            <p class="text-xs text-emerald-800/80">Bayar 1× saja untuk selamanya</p>
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <p class="text-3xl font-extrabold text-emerald-700 tabular-nums">Rp 279.000</p>
+              <span class="text-sm font-semibold text-slate-400 line-through tabular-nums">Rp 649.000</span>
+            </div>
+            <div class="h-3 rounded-full bg-emerald-100 overflow-hidden">
+              <div class="h-full w-[27%] bg-emerald-600 rounded-full"></div>
+            </div>
+            <p class="text-xs text-emerald-700 font-semibold">
+              Hemat 73% dari bulanan &amp; lebih murah dari 2× tahunan — Fitur penuh selamanya!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paket & Harga -->
+    <section id="paket" class="max-w-6xl mx-auto px-5 py-16 md:py-24 space-y-12">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#0B57D0]">
+          Pilih Paket Sesuai Kebutuhan
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+          Harga Transparan, Tanpa Biaya Tersembunyi
+        </h2>
+        <p class="text-sm text-slate-600">
+          Mulai gratis dulu 7 hari untuk mencoba — kalau cocok, tinggal aktifkan kode lisensi.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 items-stretch">
+        <!-- Paket Trial -->
+        <div class="p-7 rounded-[28px] bg-white border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+                Trial Gratis
+              </span>
+              <span class="text-xs text-slate-500">7 Hari</span>
+            </div>
+            <div>
+              <p class="text-4xl font-extrabold tabular-nums">Rp 0</p>
+              <p class="text-xs text-slate-500 mt-1">Cocok untuk coba langsung tanpa kartu kredit</p>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-700 pt-2">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span>Masa coba <strong>7 hari</strong> (fitur terbatas)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span>Maks. <strong>2 dompet</strong>, <strong>2 target</strong>, <strong>2 investasi</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span>Catat transaksi &amp; anggaran bulanan</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="lock" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>
+                <span class="text-slate-500">Export CSV &amp; Backup JSON dikunci</span>
+              </li>
+            </ul>
+          </div>
+          <a
+            data-link="trial"
+            href="#order"
+            class="w-full py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-sm text-center transition"
+          >
+            Mulai Trial 7 Hari
+          </a>
+        </div>
+
+        <!-- Paket 1 Tahun Cloud -->
+        <div class="p-7 rounded-[28px] bg-white border-2 border-[#0B57D0] shadow-xl flex flex-col justify-between space-y-6 relative">
+          <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#0B57D0] text-white text-[11px] font-bold shadow">
+            Paling Praktis · Cloud Sync
+          </span>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between pt-1">
+              <span class="px-3 py-1 rounded-full bg-[#EBF3FE] text-[#0842A0] text-xs font-bold">
+                Lisensi 1 Tahun
+              </span>
+              <span class="text-xs font-semibold text-[#0B57D0]">~Rp12.400 / bln</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="text-sm font-semibold text-slate-400 line-through tabular-nums">Rp 349.000</span>
+                <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-600 text-[10px] font-extrabold">
+                  HEMAT 57%
+                </span>
+              </div>
+              <p class="text-4xl font-extrabold text-[#0842A0] tabular-nums">Rp 149.000</p>
+              <p class="text-xs text-slate-500 mt-1">Harga promo untuk 365 hari · sinkron otomatis ke cloud</p>
+              <div class="mt-3 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200/80 flex items-center justify-between gap-2 text-[11px] font-bold text-rose-700">
+                <span class="inline-flex items-center gap-1.5">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i>
+                  Promo berakhir dalam
+                </span>
+                <span class="font-mono font-extrabold tabular-nums">
+                  <span data-countdown="hours">00</span>:<span data-countdown="minutes">00</span>:<span data-countdown="seconds">00</span>
+                </span>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-700 pt-2">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#0B57D0] shrink-0 mt-0.5"></i>
+                <span><strong>Unlimited</strong> dompet, target &amp; investasi</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#0B57D0] shrink-0 mt-0.5"></i>
+                <span><strong>Cloud Sync otomatis</strong> — aman lintas HP &amp; laptop</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#0B57D0] shrink-0 mt-0.5"></i>
+                <span>Export <strong>Excel (CSV)</strong> &amp; Backup/Restore JSON</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#0B57D0] shrink-0 mt-0.5"></i>
+                <span>Pengingat H-14 sebelum masa aktif habis</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-[#0B57D0] shrink-0 mt-0.5"></i>
+                <span>Kode aktivasi instan: <code>FIN-YR-...</code></span>
+              </li>
+            </ul>
+          </div>
+          <a
+            data-link="yearly"
+            href="#order"
+            class="w-full py-3.5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white font-bold text-sm text-center shadow-md transition"
+          >
+            Beli Lisensi 1 Tahun
+          </a>
+        </div>
+
+        <!-- Paket Lifetime Lokal -->
+        <div class="p-7 rounded-[28px] bg-gradient-to-b from-emerald-50 to-white border-2 border-emerald-500 shadow-lg flex flex-col justify-between space-y-6 relative">
+          <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold shadow">
+            Paling Hemat · Bayar 1×
+          </span>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between pt-1">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                Lisensi Lifetime
+              </span>
+              <span class="text-xs font-semibold text-emerald-700">Selamanya</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="text-sm font-semibold text-slate-400 line-through tabular-nums">Rp 649.000</span>
+                <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-600 text-[10px] font-extrabold">
+                  HEMAT 57%
+                </span>
+              </div>
+              <p class="text-4xl font-extrabold text-emerald-700 tabular-nums">Rp 279.000</p>
+              <p class="text-xs text-slate-600 mt-1">Harga promo sekali bayar untuk selamanya · tanpa langganan</p>
+              <div class="mt-3 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200/80 flex items-center justify-between gap-2 text-[11px] font-bold text-rose-700">
+                <span class="inline-flex items-center gap-1.5">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i>
+                  Promo berakhir dalam
+                </span>
+                <span class="font-mono font-extrabold tabular-nums">
+                  <span data-countdown="hours">00</span>:<span data-countdown="minutes">00</span>:<span data-countdown="seconds">00</span>
+                </span>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-700 pt-2">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span><strong>Unlimited</strong> dompet, target &amp; investasi</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span><strong>Aktivasi tanpa bikin akun</strong> — tempel kode langsung jalan</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span>Data 100% tersimpan <strong>di perangkat sendiri</strong> (privasi penuh)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span>Export <strong>Excel (CSV)</strong> &amp; Backup/Restore JSON</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span>Kode aktivasi instan: <code>FIN-LT-...</code></span>
+              </li>
+            </ul>
+          </div>
+          <a
+            data-link="lifetime"
+            href="#order"
+            class="w-full py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm text-center shadow-md transition"
+          >
+            Beli Lisensi Lifetime
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabel Perbandingan -->
+    <section id="perbandingan" class="bg-white border-y border-slate-200/70">
+      <div class="max-w-5xl mx-auto px-5 py-16 md:py-20 space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0B57D0]">
+            Biar Makin Yakin Memilih
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Perbandingan Trial vs Lisensi 1 Tahun vs Lifetime
+          </h2>
+        </div>
+
+        <div class="overflow-x-auto rounded-3xl border border-slate-200 shadow-sm">
+          <table class="w-full text-left text-sm min-w-[640px]">
+            <thead class="bg-[#F4F7FB] text-slate-700 text-xs uppercase tracking-wider">
+              <tr>
+                <th class="p-4 font-bold">Fitur / Aspek</th>
+                <th class="p-4 font-bold text-center">Trial 7 Hari</th>
+                <th class="p-4 font-bold text-center text-[#0842A0] bg-[#EBF3FE]/70">
+                  Lisensi 1 Tahun
+                </th>
+                <th class="p-4 font-bold text-center text-emerald-700 bg-emerald-50">
+                  Lisensi Lifetime
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200/70 bg-white">
+              <tr>
+                <td class="p-4 font-medium">Biaya</td>
+                <td class="p-4 text-center text-slate-500">Gratis 7 hari</td>
+                <td class="p-4 text-center font-semibold bg-[#EBF3FE]/35">
+                  <span class="block text-[11px] text-slate-400 line-through font-normal">Rp349rb</span>
+                  Rp149rb / tahun
+                </td>
+                <td class="p-4 text-center font-bold text-emerald-700 bg-emerald-50/60">
+                  <span class="block text-[11px] text-slate-400 line-through font-normal">Rp649rb</span>
+                  Rp279rb sekali bayar
+                </td>
+              </tr>
+              <tr>
+                <td class="p-4 font-medium">Dompet, Target &amp; Investasi</td>
+                <td class="p-4 text-center text-slate-500">Maks. 2 masing-masing</td>
+                <td class="p-4 text-center font-semibold bg-[#EBF3FE]/35">Unlimited</td>
+                <td class="p-4 text-center font-bold text-emerald-700 bg-emerald-50/60">
+                  Unlimited
+                </td>
+              </tr>
+              <tr>
+                <td class="p-4 font-medium">Export CSV &amp; Backup JSON</td>
+                <td class="p-4 text-center text-slate-400">🔒 Dikunci</td>
+                <td class="p-4 text-center bg-[#EBF3FE]/35">✅ Lengkap</td>
+                <td class="p-4 text-center bg-emerald-50/60">✅ Lengkap</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-medium">Tempat Simpan Data</td>
+                <td class="p-4 text-center text-slate-500">Lokal / Akun</td>
+                <td class="p-4 text-center font-semibold bg-[#EBF3FE]/35">Cloud otomatis</td>
+                <td class="p-4 text-center font-semibold bg-emerald-50/60">
+                  Lokal di HP/Browser
+                </td>
+              </tr>
+              <tr>
+                <td class="p-4 font-medium">Buka Lintas HP &amp; Laptop</td>
+                <td class="p-4 text-center text-slate-500">Terbatas</td>
+                <td class="p-4 text-center bg-[#EBF3FE]/35">✅ Bebas login</td>
+                <td class="p-4 text-center bg-emerald-50/60 text-xs text-slate-600">
+                  Via Backup/Restore JSON
+                </td>
+              </tr>
+              <tr>
+                <td class="p-4 font-medium">Perlu Daftar Akun Email</td>
+                <td class="p-4 text-center">Tidak perlu</td>
+                <td class="p-4 text-center bg-[#EBF3FE]/35">Ya</td>
+                <td class="p-4 text-center font-semibold text-emerald-700 bg-emerald-50/60">
+                  Tidak perlu
+                </td>
+              </tr>
+              <tr>
+                <td class="p-4 font-medium">Analitik &amp; Skor Finansial</td>
+                <td class="p-4 text-center">✅</td>
+                <td class="p-4 text-center bg-[#EBF3FE]/35">✅ Lengkap</td>
+                <td class="p-4 text-center bg-emerald-50/60">✅ Lengkap</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section class="max-w-6xl mx-auto px-5 py-16 md:py-20 space-y-10">
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">
+          Cerita Pengguna
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          Membantu Mengatur Gaji &amp; Tabungan Tanpa Ribet
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="p-6 rounded-3xl bg-white border border-slate-200/70 shadow-sm space-y-4">
+          <div class="flex text-amber-400 text-sm">★★★★★</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            “Biasanya tiap tanggal 20 sudah bingung duit habis ke mana. Sejak catat pengeluaran di TeknoFinance langsung kelihatan bocor halusnya di jajan &amp; kopi.”
+          </p>
+          <div class="pt-2 border-t border-slate-100">
+            <p class="text-xs font-bold">Nadia — Karyawan Swasta</p>
+            <p class="text-[11px] text-slate-500">Pengguna Lisensi 1 Tahun · Jakarta</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-white border border-slate-200/70 shadow-sm space-y-4">
+          <div class="flex text-amber-400 text-sm">★★★★★</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            “Suka banget karena bisa mode offline &amp; bayar sekali aja. Data keuangan tetap di HP sendiri, jadi tenang soal privasi. Tinggal backup JSON tiap bulan.”
+          </p>
+          <div class="pt-2 border-t border-slate-100">
+            <p class="text-xs font-bold">Rizky — Freelancer</p>
+            <p class="text-[11px] text-slate-500">Pengguna Lisensi Lifetime · Bandung</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-white border border-slate-200/70 shadow-sm space-y-4">
+          <div class="flex text-amber-400 text-sm">★★★★★</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            “Fitur target dana darurat dan skor kesehatan finansialnya bikin makin semangat nabung setiap habis gajian. Ringan banget dibuka dari HP.”
+          </p>
+          <div class="pt-2 border-t border-slate-100">
+            <p class="text-xs font-bold">Dina — Ibu Rumah Tangga</p>
+            <p class="text-[11px] text-slate-500">Pengguna Lisensi 1 Tahun · Surabaya</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="bg-white border-y border-slate-200/70">
+      <div class="max-w-3xl mx-auto px-5 py-16 md:py-20 space-y-8">
+        <div class="text-center space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0B57D0]">
+            Pertanyaan Umum
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Masih Ada yang Bikin Ragu?
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          <details class="group p-5 rounded-2xl bg-[#F4F7FB] border border-slate-200/70" open>
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm cursor-pointer">
+              Bedanya Lisensi 1 Tahun vs Lifetime apa?
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-500 transition-transform shrink-0"></i>
+            </summary>
+            <p class="text-xs text-slate-600 leading-relaxed mt-3">
+              <strong>Lisensi 1 Tahun</strong> menyimpan data otomatis di Cloud sehingga bisa dibuka dari banyak HP/laptop sekaligus dengan akun email. <strong>Lisensi Lifetime</strong> bayar sekali selamanya, fitur penuh tanpa batas, dan datanya disimpan 100% di HP/browser Anda sendiri (dengan fitur Backup &amp; Pulihkan file JSON).
+            </p>
+          </details>
+
+          <details class="group p-5 rounded-2xl bg-[#F4F7FB] border border-slate-200/70">
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm cursor-pointer">
+              Apa batasan selama masa Trial 7 Hari?
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-500 transition-transform shrink-0"></i>
+            </summary>
+            <p class="text-xs text-slate-600 leading-relaxed mt-3">
+              Selama 7 hari pertama Anda bisa mencatat transaksi &amp; anggaran, dengan batas maksimal <strong>2 dompet</strong>, <strong>2 target tabungan</strong>, dan <strong>2 aset investasi</strong>. Fitur Export CSV &amp; Backup/Restore JSON dibuka penuh setelah mengaktifkan lisensi.
+            </p>
+          </details>
+
+          <details class="group p-5 rounded-2xl bg-[#F4F7FB] border border-slate-200/70">
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm cursor-pointer">
+              Kalau saya ganti HP, apakah data &amp; lisensi aman?
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-500 transition-transform shrink-0"></i>
+            </summary>
+            <p class="text-xs text-slate-600 leading-relaxed mt-3">
+              Untuk <strong>1 Tahun (Cloud)</strong>: tinggal login ulang pakai email Anda di HP baru, semua data langsung muncul otomatis. Untuk <strong>Lifetime (Lokal)</strong>: klik Backup JSON di HP lama lalu Restore JSON di HP baru; jika kode perlu dipindahkan, admin siap reset perangkat gratis.
+            </p>
+          </details>
+
+          <details class="group p-5 rounded-2xl bg-[#F4F7FB] border border-slate-200/70">
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm cursor-pointer">
+              Kalau masa Trial atau Lisensi 1 Tahun habis, apakah data saya hilang?
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-500 transition-transform shrink-0"></i>
+            </summary>
+            <p class="text-xs text-slate-600 leading-relaxed mt-3">
+              <strong>Tidak dihapus.</strong> Aplikasi berubah ke mode baca saja agar data tetap aman dilihat. Begitu kode lisensi baru diaktifkan, semua fitur langsung terbuka kembali.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA + Checkout -->
+    <section id="order" class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+      <div class="rounded-[32px] hero-gradient p-7 sm:p-12 text-white grid lg:grid-cols-12 gap-10 items-center shadow-2xl">
+        <div class="lg:col-span-6 space-y-5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-emerald-300"></i>
+            Checkout Aman · Aktivasi Kode Instan
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+            Siap Bikin Keuangan Pribadi Jadi Tenang &amp; Terkendali Hari Ini?
+          </h2>
+          <p class="text-sm sm:text-base text-white/85 leading-relaxed">
+            Pilih paket di samping untuk mendapatkan kode lisensi (<code>FIN-LT</code> / <code>FIN-YR</code>), atau coba gratis 7 hari dulu langsung dari HP Anda.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a
+              data-link="trial"
+              href="#"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold transition"
+            >
+              <i data-lucide="play-circle" class="w-4 h-4"></i>
+              Coba Gratis 7 Hari Dulu
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-[26px] bg-white text-slate-900 p-6 sm:p-7 shadow-xl space-y-4">
+            <div>
+              <h3 class="text-lg font-extrabold">Pilih Paket &amp; Checkout</h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Pembayaran mudah lewat QRIS, e-Wallet, atau Transfer Bank.
+              </p>
+            </div>
+
+            <a
+              data-link="lifetime"
+              href="#paket"
+              class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-md transition"
+            >
+              <div>
+                <p class="text-xs font-semibold text-emerald-100">Paling Hemat · Bayar Sekali</p>
+                <p class="text-sm font-extrabold">Lisensi Lifetime (Lokal)</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-[11px] text-emerald-200 line-through tabular-nums">Rp649rb</p>
+                <p class="text-base font-extrabold tabular-nums leading-tight">Rp279rb</p>
+                <p class="text-[10px] text-emerald-100">Beli Sekarang →</p>
+              </div>
+            </a>
+
+            <a
+              data-link="yearly"
+              href="#paket"
+              class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-[#0B57D0] hover:bg-[#0842A0] text-white shadow-md transition"
+            >
+              <div>
+                <p class="text-xs font-semibold text-blue-100">Cloud Sync · Lintas Perangkat</p>
+                <p class="text-sm font-extrabold">Lisensi 1 Tahun (Cloud)</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-[11px] text-blue-200 line-through tabular-nums">Rp349rb</p>
+                <p class="text-base font-extrabold tabular-nums leading-tight">Rp149rb</p>
+                <p class="text-[10px] text-blue-100">Beli Sekarang →</p>
+              </div>
+            </a>
+
+            <div class="rounded-2xl bg-[#F4F7FB] p-3.5 text-[11px] text-slate-600 space-y-1">
+              <p class="font-bold text-slate-800">Alur setelah bayar:</p>
+              <p>1. Checkout &amp; selesaikan pembayaran.</p>
+              <p>2. Kode lisensi (<code>FIN-LT</code> / <code>FIN-YR</code>) dikirimkan kepada Anda.</p>
+              <p>3. Buka TeknoFinance, tempel kode, langsung aktif!</p>
+            </div>
+
+            <p class="text-center text-[11px] text-slate-500 pt-1">
+              Ada pertanyaan sebelum beli?
+              <a
+                data-link="wa"
+                href="#"
+                class="font-semibold text-[#0B57D0] hover:underline"
+              >
+                Chat Admin via WhatsApp
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/70 bg-white">
+      <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 <strong class="text-slate-800">TeknoFinance</strong> by TeknoTemu. All rights reserved.</p>
+        <div class="flex items-center gap-5">
+          <a href="#paket" class="hover:text-[#0B57D0]">Paket &amp; Harga</a>
+          <a href="#perbandingan" class="hover:text-[#0B57D0]">Perbandingan</a>
+          <a href="#faq" class="hover:text-[#0B57D0]">FAQ</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // ============================================================
+      // GANTI SESUAI LINK & NOMOR ANDA
+      // ============================================================
+      const CONFIG = {
+        APP_URL: 'https://teknofinance.vercel.app', // Link aplikasi TeknoFinance Anda
+        WHATSAPP_NUMBER: '6281234567890', // Nomor WA admin (awali 62, tanpa +)
+        YEARLY_CHECKOUT_URL: '', // Opsional: isi link Lynk.id / Mayar untuk 1 Tahun
+        LIFETIME_CHECKOUT_URL: '', // Opsional: isi link Lynk.id / Mayar untuk Lifetime
+      };
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      document.querySelectorAll('[data-link="trial"]').forEach((el) => {
+        el.href = CONFIG.APP_URL;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      });
+      if (CONFIG.YEARLY_CHECKOUT_URL) {
+        document.querySelectorAll('[data-link="yearly"]').forEach((el) => {
+          el.href = CONFIG.YEARLY_CHECKOUT_URL;
+          el.target = '_blank';
+          el.rel = 'noopener noreferrer';
+        });
+      }
+      if (CONFIG.LIFETIME_CHECKOUT_URL) {
+        document.querySelectorAll('[data-link="lifetime"]').forEach((el) => {
+          el.href = CONFIG.LIFETIME_CHECKOUT_URL;
+          el.target = '_blank';
+          el.rel = 'noopener noreferrer';
+        });
+      }
+
+      document.querySelectorAll('[data-link="wa"]').forEach((el) => {
+        const msg = 'Halo Admin TeknoFinance, saya mau tanya-tanya sebelum membeli lisensi.';
+        el.href = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      });
+
+      // Countdown promo harian menuju pukul 23:59:59 hari ini
+      function updatePromoCountdown() {
+        const now = new Date();
+        const endOfDay = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate(),
+          23,
+          59,
+          59
+        );
+        const diff = Math.max(0, endOfDay.getTime() - now.getTime());
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        const pad = (n) => String(n).padStart(2, '0');
+
+        document.querySelectorAll('[data-countdown="hours"]').forEach((el) => {
+          el.textContent = pad(hours);
+        });
+        document.querySelectorAll('[data-countdown="minutes"]').forEach((el) => {
+          el.textContent = pad(minutes);
+        });
+        document.querySelectorAll('[data-countdown="seconds"]').forEach((el) => {
+          el.textContent = pad(seconds);
+        });
+      }
+      updatePromoCountdown();
+      setInterval(updatePromoCountdown, 1000);
+    </script>
+  </body>
+</html>

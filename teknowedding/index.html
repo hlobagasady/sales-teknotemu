@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JanjiKita — Wedding &amp; Tunangan Planner Romantis untuk Pasangan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        background-color: #FFFBF7;
+        color: #2D1F22;
+      }
+      .font-romantic {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- 1. Promo Countdown Bar -->
+    <div class="bg-[#6F2B3D] text-[#FFFBF7] text-xs py-2 px-4 text-center">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-2">
+        <span>✨ Promo Spesial Pasangan — Diskon hingga 52% berakhir dalam</span>
+        <span id="promo-countdown" class="font-mono font-bold px-2 py-0.5 rounded bg-white/15 text-[#F6DFB7]">
+          00:00:00
+        </span>
+      </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="sticky top-0 z-40 bg-[#FFFBF7]/90 backdrop-blur-md border-b border-rose-200/60">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+        <a href="#" class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#9E475B] to-[#6F2B3D] flex items-center justify-center text-[#F6DFB7]">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+          </div>
+          <span class="font-romantic text-2xl font-bold text-[#2D1F22]">JanjiKita</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-[#7A5F65]">
+          <a href="#fitur" class="hover:text-[#9E475B]">Fitur</a>
+          <a href="#hemat" class="hover:text-[#9E475B]">Hemat Biaya</a>
+          <a href="#harga" class="hover:text-[#9E475B]">Paket &amp; Harga</a>
+          <a href="#perbandingan" class="hover:text-[#9E475B]">Perbandingan</a>
+          <a href="#faq" class="hover:text-[#9E475B]">FAQ</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a
+            data-app-link
+            href="#"
+            class="hidden sm:inline-flex px-3.5 py-2 rounded-xl border border-rose-300 text-xs font-semibold text-[#9E475B] hover:bg-rose-50"
+          >
+            Coba Gratis 7 Hari
+          </a>
+          <a
+            href="#harga"
+            class="px-4 py-2 rounded-xl bg-[#9E475B] text-white text-xs font-semibold hover:brightness-110 shadow-sm"
+          >
+            Pesan Sekarang
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Hero + Mobile Mockup -->
+    <section class="py-12 md:py-20 px-4 bg-gradient-to-b from-[#FCEAE8]/60 to-[#FFFBF7]">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+        <div class="space-y-5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCEAE8] text-[#9E475B] text-xs font-semibold border border-rose-200">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Mobile-First PWA • Cloud Sync Multi-Device
+          </span>
+          <h1 class="font-romantic text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-[#2D1F22]">
+            Rencanakan Lamaran &amp; Pernikahan Tanpa Drama Spreadsheet
+          </h1>
+          <p class="text-sm sm:text-base text-[#7A5F65] leading-relaxed max-w-xl">
+            Satu aplikasi romantis di genggaman Anda berdua untuk memantau checklist tunangan hingga akad,
+            anggaran &amp; DP vendor, daftar tamu RSVP, sampai daftar seserahan &amp; mahar.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a
+              data-app-link
+              href="#"
+              class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#9E475B] to-[#7A3244] text-white text-sm font-semibold shadow-lg shadow-rose-900/20 hover:brightness-110 inline-flex items-center gap-2"
+            >
+              <span>Coba Demo Gratis 7 Hari</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a
+              href="#harga"
+              class="px-6 py-3.5 rounded-2xl bg-white border border-rose-200 text-[#9E475B] text-sm font-semibold hover:bg-rose-50"
+            >
+              Lihat Paket 6 Bulan &amp; 1 Tahun
+            </a>
+          </div>
+          <div class="flex flex-wrap gap-4 pt-2 text-xs text-[#7A5F65]">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#9E475B]"></i> Bisa di-install seperti App (PWA)</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#9E475B]"></i> Tanpa biaya bulanan mahal</span>
+          </div>
+        </div>
+
+        <!-- Clean CSS Phone Mockup -->
+        <div class="flex justify-center">
+          <div class="w-[300px] rounded-[38px] bg-[#2D1F22] p-3 shadow-2xl shadow-rose-950/25 border-4 border-[#4A3238]">
+            <div class="rounded-[28px] bg-[#FFFBF7] overflow-hidden">
+              <div class="p-4 bg-gradient-to-br from-[#9E475B] to-[#6F2B3D] text-white">
+                <p class="text-[10px] uppercase tracking-widest text-[#F6DFB7]">Romantic Garden</p>
+                <p class="font-romantic text-3xl font-semibold mt-1">Raka &amp; Nadia</p>
+                <div class="grid grid-cols-2 gap-2 mt-3">
+                  <div class="p-2 rounded-xl bg-black/20">
+                    <p class="text-[9px] opacity-75">Tunangan</p>
+                    <p class="text-sm font-bold text-[#F6DFB7]">H-45</p>
+                  </div>
+                  <div class="p-2 rounded-xl bg-black/20">
+                    <p class="text-[9px] opacity-75">Pernikahan</p>
+                    <p class="text-sm font-bold">H-165</p>
+                  </div>
+                </div>
+              </div>
+              <div class="p-4 space-y-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-white border border-rose-100 flex justify-between items-center">
+                  <span class="font-semibold">Checklist Persiapan</span>
+                  <span class="font-bold text-[#9E475B]">72%</span>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-rose-100 flex justify-between items-center">
+                  <span class="font-semibold">Dana Terbayar</span>
+                  <span class="font-bold text-[#B48135]">Rp 24,5 jt</span>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-rose-100 flex justify-between items-center">
+                  <span class="font-semibold">Tamu RSVP Hadir</span>
+                  <span class="font-bold text-emerald-700">210 Pax</span>
+                </div>
+                <div class="p-3 rounded-xl bg-[#FCEAE8] text-[#7A3244] text-[11px] font-medium text-center">
+                  ✨ Tersinkron Cloud Multi-Device
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Masalah -> Solusi -->
+    <section id="fitur" class="py-16 px-4 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="font-romantic text-3xl sm:text-4xl font-bold">Dari Lamaran ke Pelaminan, Semua Terkendali</h2>
+        <p class="text-sm text-[#7A5F65] mt-2">
+          Berhenti mengandalkan catatan chat yang tenggelam atau file Excel yang sulit dibuka dari HP.
+        </p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-3xl bg-white border border-rose-200/70 shadow-xs space-y-2">
+          <div class="w-10 h-10 rounded-2xl bg-[#FCEAE8] text-[#9E475B] flex items-center justify-center">
+            <i data-lucide="check-square" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-sm">Checklist Tunangan &amp; Nikah</h3>
+          <p class="text-xs text-[#7A5F65] leading-relaxed">
+            Pisahkan tugas lamaran &amp; resepsi lengkap dengan timeline (H-6 Bulan, H-1 Bulan) dan PIC pasangan.
+          </p>
+        </div>
+        <div class="p-5 rounded-3xl bg-white border border-rose-200/70 shadow-xs space-y-2">
+          <div class="w-10 h-10 rounded-2xl bg-[#FDF4E7] text-[#B48135] flex items-center justify-center">
+            <i data-lucide="wallet" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-sm">Anggaran &amp; DP Vendor</h3>
+          <p class="text-xs text-[#7A5F65] leading-relaxed">
+            Pantau total estimasi, DP yang sudah masuk, dan sisa tagihan agar tabungan nikah tetap aman.
+          </p>
+        </div>
+        <div class="p-5 rounded-3xl bg-white border border-rose-200/70 shadow-xs space-y-2">
+          <div class="w-10 h-10 rounded-2xl bg-[#FCEAE8] text-[#9E475B] flex items-center justify-center">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-sm">Tamu RSVP &amp; Export CSV</h3>
+          <p class="text-xs text-[#7A5F65] leading-relaxed">
+            Kelompokkan tamu pihak pria, wanita, &amp; teman bersama. Hitung total pax hadir otomatis untuk katering.
+          </p>
+        </div>
+        <div class="p-5 rounded-3xl bg-white border border-rose-200/70 shadow-xs space-y-2">
+          <div class="w-10 h-10 rounded-2xl bg-[#FDF4E7] text-[#B48135] flex items-center justify-center">
+            <i data-lucide="gift" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-sm">Tracker Seserahan &amp; Mahar</h3>
+          <p class="text-xs text-[#7A5F65] leading-relaxed">
+            Catat daftar barang seserahan &amp; mahar beserta perkiraan biayanya supaya tidak ada yang terlewat.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Hitungan Jujur 1 Tahun Persiapan -->
+    <section id="hemat" class="py-16 px-4 bg-[#FCEAE8]/50 border-y border-rose-200/60">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="text-center">
+          <h2 class="font-romantic text-3xl sm:text-4xl font-bold">Hitungan Jujur 1 Tahun Persiapan Nikah</h2>
+          <p class="text-xs sm:text-sm text-[#7A5F65] mt-1.5">
+            Bandingkan biaya aplikasi planner berlangganan bulanan dengan paket JanjiKita.
+          </p>
+        </div>
+        <div class="p-6 rounded-3xl bg-white border border-rose-200/80 space-y-5 shadow-sm">
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span>Aplikasi Planner Bulanan Lain (Rp 49.000/bln × 12)</span>
+              <span class="text-rose-700">Rp 588.000 / tahun</span>
+            </div>
+            <div class="h-3 rounded-full bg-rose-100 overflow-hidden">
+              <div class="h-full bg-rose-400 rounded-full" style="width: 100%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span>JanjiKita Paket 6 Bulan (Cloud) <span class="line-through text-[#7A5F65] font-normal">Rp 149.000</span></span>
+              <span class="text-[#9E475B] font-bold">Rp 79.000 / 6 bulan</span>
+            </div>
+            <div class="h-3 rounded-full bg-rose-100 overflow-hidden">
+              <div class="h-full bg-[#C89B54] rounded-full" style="width: 27%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span>JanjiKita Paket 1 Tahun (Cloud) <span class="line-through text-[#7A5F65] font-normal">Rp 249.000</span></span>
+              <span class="text-emerald-700 font-bold">Rp 119.000 / tahun (Hemat 80%!)</span>
+            </div>
+            <div class="h-3 rounded-full bg-rose-100 overflow-hidden">
+              <div class="h-full bg-[#9E475B] rounded-full" style="width: 20%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Paket & Harga (Demo 7 Hari, 6 Bulan, 1 Tahun — NO LIFETIME) -->
+    <section id="harga" class="py-16 px-4 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="font-romantic text-3xl sm:text-4xl font-bold">Pilih Paket Sesuai Timeline Anda</h2>
+        <p class="text-sm text-[#7A5F65] mt-2">
+          Mulai gratis 7 hari dulu, lalu pilih paket 6 Bulan atau 1 Tahun untuk sinkronisasi Cloud berdua.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 items-stretch">
+        <!-- Card 1: Demo Gratis 7 Hari -->
+        <div class="p-6 rounded-3xl bg-white border border-rose-200/80 flex flex-col justify-between">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-rose-100 text-[#9E475B] text-[11px] font-bold">Uji Coba Lokal</span>
+            <h3 class="font-romantic text-3xl font-bold mt-3">Demo Gratis 7 Hari</h3>
+            <p class="text-2xl font-bold mt-2">Rp 0 <span class="text-xs font-normal text-[#7A5F65]">/ 7 hari</span></p>
+            <ul class="mt-5 space-y-2.5 text-xs text-[#7A5F65]">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#9E475B]"></i> Maks. 5 tugas &amp; 5 pos anggaran</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#9E475B]"></i> Maks. 10 tamu, 3 vendor, 4 seserahan</li>
+              <li class="flex items-center gap-2"><i data-lucide="x" class="w-4 h-4 text-rose-400"></i> Tanpa Cloud Sync &amp; Export terkunci</li>
+            </ul>
+          </div>
+          <a
+            data-app-link
+            href="#"
+            class="mt-6 w-full py-3 rounded-2xl border border-rose-300 text-[#9E475B] text-xs font-bold text-center hover:bg-rose-50"
+          >
+            Coba Demo Sekarang
+          </a>
+        </div>
+
+        <!-- Card 2: Paket 6 Bulan -->
+        <div class="p-6 rounded-3xl bg-white border-2 border-[#C89B54]/60 flex flex-col justify-between shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-[#FDF4E7] text-[#9A6B24] text-[11px] font-bold">HEMAT 47%</span>
+              <span class="text-[11px] font-mono text-[#7A5F65]">JANJI-6M-XXXX</span>
+            </div>
+            <h3 class="font-romantic text-3xl font-bold mt-3">Paket 6 Bulan</h3>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span class="text-3xl font-bold text-[#9E475B]">Rp 79.000</span>
+              <span class="text-xs line-through text-[#7A5F65]">Rp 149.000</span>
+            </div>
+            <p class="text-[11px] text-[#7A5F65] mt-1">Berlaku 180 hari penuh • Cloud Sync</p>
+            <ul class="mt-5 space-y-2.5 text-xs text-[#2D1F22]">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#9E475B]"></i> Data tugas, anggaran, tamu &amp; vendor tanpa batas</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#9E475B]"></i> Cloud Sync Multi-Device (HP, Tablet &amp; Laptop)</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#9E475B]"></i> Export Tamu CSV &amp; Backup JSON</li>
+            </ul>
+          </div>
+          <a
+            data-sixm-link
+            href="#"
+            target="_blank"
+            class="mt-6 w-full py-3 rounded-2xl bg-[#FCEAE8] text-[#9E475B] text-xs font-bold text-center hover:brightness-95"
+          >
+            Pilih Paket 6 Bulan
+          </a>
+        </div>
+
+        <!-- Card 3: Paket 1 Tahun (Best Value) -->
+        <div class="p-6 rounded-3xl bg-gradient-to-br from-[#9E475B] to-[#6F2B3D] text-white flex flex-col justify-between shadow-xl shadow-rose-950/20">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-[#F6DFB7] text-[#4B1D29] text-[11px] font-bold">TERPOPULER • HEMAT 52%</span>
+              <span class="text-[11px] font-mono opacity-80">JANJI-1Y-XXXX</span>
+            </div>
+            <h3 class="font-romantic text-3xl font-bold mt-3">Paket 1 Tahun</h3>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span class="text-3xl font-bold text-[#F6DFB7]">Rp 119.000</span>
+              <span class="text-xs line-through opacity-70">Rp 249.000</span>
+            </div>
+            <p class="text-[11px] text-rose-100/85 mt-1">Berlaku 365 hari penuh • Cloud Sync</p>
+            <ul class="mt-5 space-y-2.5 text-xs text-rose-50">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#F6DFB7]"></i> Semua fitur tanpa batas selama 12 bulan</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#F6DFB7]"></i> Ideal dari masa tunangan sampai hari H resepsi</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[#F6DFB7]"></i> Cloud Sync Multi-Device + Export CSV &amp; Backup JSON</li>
+            </ul>
+          </div>
+          <a
+            data-yearly-link
+            href="#"
+            target="_blank"
+            class="mt-6 w-full py-3 rounded-2xl bg-[#FFFBF7] text-[#7A3244] text-xs font-bold text-center hover:bg-rose-50"
+          >
+            Pilih Paket 1 Tahun
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Tabel Perbandingan -->
+    <section id="perbandingan" class="py-12 px-4 max-w-4xl mx-auto">
+      <h2 class="font-romantic text-3xl font-bold text-center mb-6">Perbandingan Paket</h2>
+      <div class="overflow-x-auto rounded-2xl border border-rose-200 bg-white">
+        <table class="w-full text-xs text-left">
+          <thead class="bg-[#FCEAE8] text-[#7A3244]">
+            <tr>
+              <th class="p-3.5">Fitur</th>
+              <th class="p-3.5">Demo 7 Hari</th>
+              <th class="p-3.5">6 Bulan</th>
+              <th class="p-3.5">1 Tahun</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-rose-100">
+            <tr><td class="p-3.5 font-medium">Harga Promo</td><td class="p-3.5">Gratis</td><td class="p-3.5"><s>Rp 149rb</s> <b>Rp 79rb</b></td><td class="p-3.5"><s>Rp 249rb</s> <b>Rp 119rb</b></td></tr>
+            <tr><td class="p-3.5 font-medium">Batas Data Planner</td><td class="p-3.5">Terbatas</td><td class="p-3.5">Tanpa Batas</td><td class="p-3.5">Tanpa Batas</td></tr>
+            <tr><td class="p-3.5 font-medium">Cloud Sync Multi-Device</td><td class="p-3.5">Tidak</td><td class="p-3.5">Ya</td><td class="p-3.5">Ya</td></tr>
+            <tr><td class="p-3.5 font-medium">Export Tamu CSV &amp; Backup</td><td class="p-3.5">Terkunci</td><td class="p-3.5">Terbuka</td><td class="p-3.5">Terbuka</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. Testimoni (Placeholder) -->
+    <section class="py-12 px-4 max-w-6xl mx-auto">
+      <h2 class="font-romantic text-3xl font-bold text-center mb-2">Cerita Pasangan</h2>
+      <p class="text-[11px] text-center text-[#7A5F65] mb-8">(Contoh testimoni placeholder — ganti dengan testimoni pembeli asli)</p>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-3xl bg-white border border-rose-200/70 text-xs space-y-3">
+          <p class="text-[#7A5F65] italic">"Dari acara lamaran sampai resepsi 8 bulan kemudian, semua DP vendor tercatat rapi. Kami berdua tinggal buka dari HP masing-masing."</p>
+          <p class="font-bold text-[#2D1F22]">— Nadia &amp; Raka, Jakarta</p>
+        </div>
+        <div class="p-5 rounded-3xl bg-white border border-rose-200/70 text-xs space-y-3">
+          <p class="text-[#7A5F65] italic">"Fitur tracker seserahan dan daftar tamu RSVP-nya ngebantu banget buat hitung porsi katering keluarga."</p>
+          <p class="font-bold text-[#2D1F22]">— Sinta &amp; Bagus, Bandung</p>
+        </div>
+        <div class="p-5 rounded-3xl bg-white border border-rose-200/70 text-xs space-y-3">
+          <p class="text-[#7A5F65] italic">"Tampilannya romantis, ringan di HP, dan harganya jauh lebih masuk akal daripada langganan aplikasi bulanan."</p>
+          <p class="font-bold text-[#2D1F22]">— Tari &amp; Kevin, Surabaya</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section id="faq" class="py-12 px-4 max-w-3xl mx-auto space-y-3">
+      <h2 class="font-romantic text-3xl font-bold text-center mb-6">Pertanyaan Umum (FAQ)</h2>
+      <details class="p-4 rounded-2xl bg-white border border-rose-200/70 text-xs">
+        <summary class="font-bold cursor-pointer">Apakah ada paket Lifetime?</summary>
+        <p class="mt-2 text-[#7A5F65]">Tidak. JanjiKita hanya menyediakan paket 6 Bulan dan 1 Tahun (Cloud Sync) agar sesuai dengan durasi persiapan tunangan hingga pernikahan Anda.</p>
+      </details>
+      <details class="p-4 rounded-2xl bg-white border border-rose-200/70 text-xs">
+        <summary class="font-bold cursor-pointer">Apakah pasangan bisa mengakses data yang sama?</summary>
+        <p class="mt-2 text-[#7A5F65]">Bisa! Pada Paket 6 Bulan dan 1 Tahun, Anda cukup login dengan akun email yang sama di berbagai perangkat (HP Anda, HP pasangan, tablet, atau laptop) agar seluruh checklist, vendor, anggaran, dan tamu tersinkron otomatis.</p>
+      </details>
+      <details class="p-4 rounded-2xl bg-white border border-rose-200/70 text-xs">
+        <summary class="font-bold cursor-pointer">Apa yang terjadi jika masa Demo 7 Hari atau langganan habis?</summary>
+        <p class="mt-2 text-[#7A5F65]">Data Anda tetap aman dan bisa dilihat (Mode Baca-Saja). Untuk menambah atau mengubah data lagi, Anda tinggal mengaktifkan kode lisensi 6 Bulan atau 1 Tahun.</p>
+      </details>
+    </section>
+
+    <!-- 9. Footer & Checkout CTA -->
+    <footer class="py-12 px-4 bg-[#2D1F22] text-[#FFFBF7] text-center">
+      <div class="max-w-xl mx-auto space-y-4">
+        <h2 class="font-romantic text-3xl font-bold">Siap Menuju Hari Bahagia Tanpa Pusing?</h2>
+        <p class="text-xs text-rose-100/80">
+          Setelah pembayaran, Anda akan menerima kode <code>JANJI-6M-XXXX</code> atau <code>JANJI-1Y-XXXX</code> untuk langsung diaktifkan di aplikasi.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <a data-yearly-link href="#" target="_blank" class="px-5 py-3 rounded-xl bg-[#9E475B] text-white text-xs font-bold">Pesan 1 Tahun (Rp 119rb)</a>
+          <a data-sixm-link href="#" target="_blank" class="px-5 py-3 rounded-xl bg-white text-[#2D1F22] text-xs font-bold">Pesan 6 Bulan (Rp 79rb)</a>
+        </div>
+        <p class="text-[11px] text-rose-200/60 pt-4">© 2026 JanjiKita — Wedding &amp; Tunangan Planner.</p>
+      </div>
+    </footer>
+
+    <script>
+      const CONFIG = {
+        APP_URL: 'https://janjikita.vercel.app',
+        WHATSAPP_NUMBER: '6281234567890',
+        SIXM_CHECKOUT_URL: '',
+        YEARLY_CHECKOUT_URL: '',
+      };
+
+      lucide.createIcons();
+
+      // Promo countdown to 23:59:59 local time
+      function updateCountdown() {
+        const now = new Date();
+        const end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+        const diff = Math.max(0, Math.floor((end - now) / 1000));
+        const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+        const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+        const s = String(diff % 60).padStart(2, '0');
+        document.getElementById('promo-countdown').textContent = `${h}:${m}:${s}`;
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Wire links
+      document.querySelectorAll('[data-app-link]').forEach((el) => (el.href = CONFIG.APP_URL));
+      const waSix = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent('Halo Admin JanjiKita, saya mau pesan Paket 6 Bulan (Rp 79.000).')}`;
+      const waYear = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent('Halo Admin JanjiKita, saya mau pesan Paket 1 Tahun (Rp 119.000).')}`;
+      document.querySelectorAll('[data-sixm-link]').forEach((el) => (el.href = CONFIG.SIXM_CHECKOUT_URL || waSix));
+      document.querySelectorAll('[data-yearly-link]').forEach((el) => (el.href = CONFIG.YEARLY_CHECKOUT_URL || waYear));
+    </script>
+  </body>
+</html>

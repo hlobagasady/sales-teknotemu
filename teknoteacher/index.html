@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeknoTeacher — Asisten Ceria & Hangat untuk Guru Les Privat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FFFDF7; color: #2D241E; }
+    h1, h2, h3, .font-display { font-family: 'Nunito', sans-serif; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- 1. Promo Countdown Bar -->
+  <div class="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 text-white text-xs sm:text-sm font-bold py-2 px-4 text-center">
+    🔥 PROMO HARI INI BERAKHIR DALAM <span class="countdown-clock font-mono bg-black/20 px-2 py-0.5 rounded-md mx-1">00:00:00</span> — Diskon hingga 61% untuk Guru Les Privat!
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-[#FFFDF7]/90 backdrop-blur-md border-b border-orange-100">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 font-display font-black text-xl">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-400 to-amber-500 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+        </span>
+        Tekno<span class="text-orange-500">Teacher</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-[#5D4C40]">
+        <a href="#fitur" class="hover:text-orange-600">Fitur</a>
+        <a href="#hemat" class="hover:text-orange-600">Hemat Biaya</a>
+        <a href="#harga" class="hover:text-orange-600">Paket & Harga</a>
+        <a href="#perbandingan" class="hover:text-orange-600">Perbandingan</a>
+        <a href="#faq" class="hover:text-orange-600">FAQ</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a data-app-link href="#" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl border border-orange-300 text-orange-700 font-bold text-xs hover:bg-orange-50">
+          Coba Gratis 7 Hari
+        </a>
+        <a href="#harga" class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-md shadow-orange-500/20">
+          Pesan Sekarang
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Hero -->
+  <section class="max-w-6xl mx-auto px-4 py-12 sm:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+    <div class="space-y-6">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
+        ✨ Dibuat Khusus untuk Guru Les Privat Indonesia
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-black leading-tight">
+        Atur Jadwal, Catatan Belajar & Tagihan Murid <span class="text-orange-500">Tanpa Ribet!</span>
+      </h1>
+      <p class="text-base sm:text-lg text-[#5D4C40] leading-relaxed">
+        Lupakan catatan kertas yang tercecer atau lupa menagih honor les. Dengan <strong>TeknoTeacher</strong>, semua jadwal mengajar, progres materi, dan laporan WhatsApp ke orang tua beres dalam genggaman.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a data-app-link href="#" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-extrabold text-sm shadow-lg shadow-orange-500/25 flex items-center gap-2">
+          Coba Gratis 7 Hari <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#harga" class="px-6 py-3.5 rounded-2xl bg-white border-2 border-orange-200 text-[#2D241E] font-extrabold text-sm hover:bg-orange-50">
+          Lihat Paket Hemat
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-4 pt-2 text-xs font-bold text-[#7A685B]">
+        <span class="flex items-center gap-1.5"><i data-lucide="smartphone" class="w-4 h-4 text-orange-500"></i> Bisa Diinstall di HP (PWA)</span>
+        <span class="flex items-center gap-1.5"><i data-lucide="wifi-off" class="w-4 h-4 text-emerald-500"></i> Jalan Offline</span>
+        <span class="flex items-center gap-1.5"><i data-lucide="message-circle" class="w-4 h-4 text-emerald-500"></i> Laporan WA 1-Klik</span>
+      </div>
+    </div>
+
+    <!-- CSS Phone Mockup -->
+    <div class="flex justify-center">
+      <div class="w-80 rounded-[2.5rem] bg-[#2D241E] p-3 shadow-2xl border-4 border-orange-200/60">
+        <div class="rounded-[2rem] bg-[#FFFDF7] overflow-hidden p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-black text-sm">Tekno<span class="text-orange-500">Teacher</span></span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Cloud Aktif</span>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-orange-400 to-amber-500 text-white p-4">
+            <p class="text-[10px] uppercase font-bold opacity-90">Selamat Sore ☀️</p>
+            <p class="font-display font-black text-lg">Kak Rina!</p>
+            <p class="text-[11px] opacity-90 mt-0.5">2 jadwal les hari ini siap dimulai.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="rounded-xl bg-white border border-orange-100 p-2.5">
+              <p class="text-[10px] text-[#7A685B] font-bold">Pemasukan</p>
+              <p class="font-black text-sm text-emerald-600">Rp 3.450.000</p>
+            </div>
+            <div class="rounded-xl bg-white border border-orange-100 p-2.5">
+              <p class="text-[10px] text-[#7A685B] font-bold">Murid Aktif</p>
+              <p class="font-black text-sm text-orange-500">12 Murid</p>
+            </div>
+          </div>
+          <div class="rounded-xl bg-white border border-orange-100 p-3 space-y-2">
+            <div class="flex justify-between items-center gap-1">
+              <span class="font-extrabold text-xs">Nadia &amp; Bima <span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-extrabold">Semi Private (2)</span></span>
+              <span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 text-[9px] font-bold">15:30</span>
+            </div>
+            <p class="text-[11px] text-[#5D4C40]">Materi: Pecahan Campuran</p>
+            <div class="flex gap-1.5">
+              <span class="flex-1 py-1.5 rounded-lg bg-emerald-500 text-white text-[10px] font-bold text-center">✓ Selesai</span>
+              <span class="flex-1 py-1.5 rounded-lg bg-orange-100 text-orange-700 text-[10px] font-bold text-center">WA Ortu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Masalah -> Solusi -->
+  <section id="fitur" class="bg-orange-50/60 py-14 px-4">
+    <div class="max-w-6xl mx-auto space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="inline-flex px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold">SERING MENGALAMI INI SAAT MENGAJAR?</span>
+        <h2 class="text-3xl font-black">Dari Masalah Harian Guru Les Jadi Kerja Lebih Tenang</h2>
+        <p class="text-sm text-[#5D4C40]">Orang tua makin percaya, honor les tertagih rapi, dan Anda tidak lagi pusing mengurus catatan tercecer.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="rounded-3xl bg-white border border-orange-100 p-5 space-y-3 shadow-xs">
+          <div class="w-11 h-11 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center"><i data-lucide="calendar-days" class="w-5 h-5"></i></div>
+          <p class="text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-1.5 rounded-xl">“Jadwal sering bentrok atau lupa hari ini ngajar siapa jam berapa?”</p>
+          <h3 class="font-extrabold text-base">Kalender Bulanan &amp; Agenda Hari Ini</h3>
+          <p class="text-xs text-[#5D4C40] leading-relaxed">Pantau jadwal sebulan penuh lewat tampilan <strong>Kalender interaktif</strong> dengan titik penanda sesi, plus daftar agenda hari ini langsung di Beranda.</p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-orange-100 p-5 space-y-3 shadow-xs">
+          <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5"></i></div>
+          <p class="text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-1.5 rounded-xl">“Ngajar kelompok kecil (2–4 murid), tapi bingung catat jadwal &amp; tarifnya?”</p>
+          <h3 class="font-extrabold text-base">Dukung Kelas Private &amp; Semi Private</h3>
+          <p class="text-xs text-[#5D4C40] leading-relaxed">Pilih mode <strong>Private (1 murid)</strong> atau <strong>Semi Private (&gt;1 murid)</strong> dalam satu sesi. Semua nama murid, tarif gabungan, dan laporan terhubung rapi.</p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-orange-100 p-5 space-y-3 shadow-xs">
+          <div class="w-11 h-11 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center"><i data-lucide="clipboard-list" class="w-5 h-5"></i></div>
+          <p class="text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-1.5 rounded-xl">“Sampai di rumah murid, lupa minggu lalu terakhir bahas bab apa?”</p>
+          <h3 class="font-extrabold text-base">Log Materi, PR &amp; Semangat Belajar</h3>
+          <p class="text-xs text-[#5D4C40] leading-relaxed">Catat topik yang dibahas, PR rumah, dan rating bintang semangat murid (⭐) di setiap sesi agar progres belajar selalu nyambung.</p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-orange-100 p-5 space-y-3 shadow-xs">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center"><i data-lucide="message-circle" class="w-5 h-5"></i></div>
+          <p class="text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-1.5 rounded-xl">“Capek ngetik laporan belajar satu-satu ke WhatsApp orang tua?”</p>
+          <h3 class="font-extrabold text-base">Laporan WA 1-Klik ke Orang Tua</h3>
+          <p class="text-xs text-[#5D4C40] leading-relaxed">Kirim rangkuman materi, PR, &amp; perkembangan anak langsung ke WhatsApp masing-masing orang tua (termasuk di kelas Semi Private) hanya dengan 1 klik.</p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-orange-100 p-5 space-y-3 shadow-xs">
+          <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center"><i data-lucide="wallet" class="w-5 h-5"></i></div>
+          <p class="text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-1.5 rounded-xl">“Jadwal &amp; tagihan kecampur, bingung murid mana yang belum bayar bulan ini?”</p>
+          <h3 class="font-extrabold text-base">Manajemen Pembayaran per Murid</h3>
+          <p class="text-xs text-[#5D4C40] leading-relaxed">Dipisah rapi dari jadwal! Pantau status bayar tiap murid sesuai kesepakatan (<strong>Per Sesi</strong> atau <strong>Paket Bulanan</strong>), lengkap dengan tombol <strong>Ingatkan WA</strong> &amp; Export CSV.</p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-orange-100 p-5 space-y-3 shadow-xs">
+          <div class="w-11 h-11 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center"><i data-lucide="wifi-off" class="w-5 h-5"></i></div>
+          <p class="text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-1.5 rounded-xl">“Sinyal di rumah murid susah atau takut data hilang saat ganti HP?”</p>
+          <h3 class="font-extrabold text-base">PWA Offline-First &amp; Cloud Sync</h3>
+          <p class="text-xs text-[#5D4C40] leading-relaxed">Tetap lancar mencatat meski tanpa sinyal internet, bisa Backup/Restore JSON, atau aktifkan <strong>Cloud Sync</strong> agar data aman di HP &amp; Laptop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Hitungan Jujur 3 Tahun Pemakaian -->
+  <section id="hemat" class="max-w-4xl mx-auto px-4 py-14 space-y-6">
+    <div class="text-center space-y-2">
+      <h2 class="text-3xl font-black">Hitungan Jujur 3 Tahun Pemakaian</h2>
+      <p class="text-sm text-[#5D4C40]">Bandingkan biaya langganan aplikasi bulanan biasa vs lisensi hemat TeknoTeacher.</p>
+    </div>
+    <div class="rounded-3xl bg-white border border-orange-200 p-6 space-y-5 shadow-sm">
+      <div>
+        <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+          <span>Aplikasi Langganan Bulanan (Rp 49.000/bln × 36 bln)</span>
+          <span class="text-rose-600 font-black">Rp 1.764.000</span>
+        </div>
+        <div class="w-full h-3.5 rounded-full bg-rose-100 overflow-hidden">
+          <div class="h-full bg-rose-500 rounded-full" style="width: 100%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+          <span>Lisensi 1 Tahun Cloud (<span class="line-through text-stone-400">Rp 987rb</span> → Rp 129rb/thn × 3)</span>
+          <span class="text-orange-600 font-black">Rp 387.000</span>
+        </div>
+        <div class="w-full h-3.5 rounded-full bg-orange-100 overflow-hidden">
+          <div class="h-full bg-orange-500 rounded-full" style="width: 22%"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+          <span>Lisensi Lifetime Lokal (<span class="line-through text-stone-400">Rp 549rb</span> → Sekali Bayar)</span>
+          <span class="text-emerald-600 font-black">Rp 249.000</span>
+        </div>
+        <div class="w-full h-3.5 rounded-full bg-emerald-100 overflow-hidden">
+          <div class="h-full bg-emerald-500 rounded-full" style="width: 14%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Paket & Harga -->
+  <section id="harga" class="bg-amber-50/50 py-14 px-4">
+    <div class="max-w-6xl mx-auto space-y-8">
+      <div class="text-center space-y-2">
+        <h2 class="text-3xl font-black">Pilih Paket Sesuai Kebutuhan Mengajar</h2>
+        <p class="text-sm text-[#5D4C40]">Mulai gratis 7 hari dulu, baru upgrade kalau sudah cocok!</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Trial -->
+        <div class="rounded-3xl bg-white border border-orange-200 p-6 flex flex-col justify-between">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-stone-100 text-stone-700 text-xs font-extrabold">GRATIS 7 HARI</span>
+            <h3 class="text-xl font-black mt-3">Trial Mode Lokal</h3>
+            <p class="text-3xl font-black mt-2">Rp 0</p>
+            <ul class="mt-4 space-y-2 text-xs text-[#5D4C40]">
+              <li>✓ Maks. 3 Murid Aktif</li>
+              <li>✓ Maks. 10 Catatan Sesi</li>
+              <li>✓ Laporan WA ke Orang Tua</li>
+              <li class="text-stone-400">✕ Export CSV & Backup JSON terkunci</li>
+            </ul>
+          </div>
+          <a data-app-link href="#" class="mt-6 w-full py-3 rounded-2xl border-2 border-orange-200 text-center font-extrabold text-xs hover:bg-orange-50">
+            Coba Gratis Sekarang
+          </a>
+        </div>
+
+        <!-- Yearly Cloud -->
+        <div class="rounded-3xl bg-white border-2 border-orange-400 p-6 flex flex-col justify-between shadow-lg">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-extrabold">HEMAT 61%</span>
+              <span class="text-[11px] font-mono font-bold text-orange-600">TKT-YR-XXXX</span>
+            </div>
+            <div class="mt-2 px-2.5 py-1 rounded-lg bg-orange-50 text-[11px] font-bold text-orange-700 inline-block">
+              Promo berakhir: <span class="countdown-clock font-mono">00:00:00</span>
+            </div>
+            <h3 class="text-xl font-black mt-2">Lisensi 1 Tahun Cloud</h3>
+            <div class="mt-1">
+              <span class="text-sm line-through text-stone-400">Rp 329.000</span>
+              <span class="text-3xl font-black text-orange-600 ml-1">Rp 129.000</span>
+              <span class="text-xs text-[#7A685B]">/tahun</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-xs text-[#5D4C40]">
+              <li>✓ <strong>Sinkronisasi Cloud</strong> antar HP & Laptop</li>
+              <li>✓ Murid & Sesi <strong>Tanpa Batas</strong></li>
+              <li>✓ Export CSV & Backup/Restore JSON</li>
+              <li>✓ Pengingat Perpanjangan H-14</li>
+            </ul>
+          </div>
+          <a data-yearly-link href="#" target="_blank" class="mt-6 w-full py-3 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white text-center font-extrabold text-xs shadow-md shadow-orange-500/20">
+            Pesan 1 Tahun Cloud
+          </a>
+        </div>
+
+        <!-- Lifetime -->
+        <div class="rounded-3xl bg-gradient-to-b from-amber-50 to-white border-2 border-amber-400 p-6 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold">HEMAT 55% • TERLARIS</span>
+              <span class="text-[11px] font-mono font-bold text-amber-700">TKT-LT-XXXX</span>
+            </div>
+            <div class="mt-2 px-2.5 py-1 rounded-lg bg-amber-100/70 text-[11px] font-bold text-amber-800 inline-block">
+              Promo berakhir: <span class="countdown-clock font-mono">00:00:00</span>
+            </div>
+            <h3 class="text-xl font-black mt-2">Lisensi Lifetime Lokal</h3>
+            <div class="mt-1">
+              <span class="text-sm line-through text-stone-400">Rp 549.000</span>
+              <span class="text-3xl font-black text-emerald-600 ml-1">Rp 249.000</span>
+              <span class="text-xs text-[#7A685B]">sekali bayar</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-xs text-[#5D4C40]">
+              <li>✓ <strong>Aktif Selamanya</strong> di 1 perangkat</li>
+              <li>✓ Tanpa perlu login akun, 100% offline-first</li>
+              <li>✓ Murid & Sesi <strong>Tanpa Batas</strong></li>
+              <li>✓ Export CSV & Backup/Restore JSON terbuka</li>
+            </ul>
+          </div>
+          <a data-lifetime-link href="#" target="_blank" class="mt-6 w-full py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-center font-extrabold text-xs shadow-md shadow-orange-500/20">
+            Pesan Lifetime Sekali Bayar
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Tabel Perbandingan -->
+  <section id="perbandingan" class="max-w-5xl mx-auto px-4 py-14 space-y-6">
+    <h2 class="text-2xl sm:text-3xl font-black text-center">Perbandingan Lengkap</h2>
+    <div class="overflow-x-auto rounded-3xl border border-orange-200 bg-white">
+      <table class="w-full text-left text-xs sm:text-sm">
+        <thead class="bg-orange-50">
+          <tr>
+            <th class="p-4 font-extrabold">Fitur</th>
+            <th class="p-4 font-extrabold">Trial 7 Hari</th>
+            <th class="p-4 font-extrabold text-orange-600">1 Tahun Cloud (<span class="line-through text-stone-400">329rb</span> 129rb)</th>
+            <th class="p-4 font-extrabold text-emerald-600">Lifetime Lokal (<span class="line-through text-stone-400">549rb</span> 249rb)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-orange-100">
+          <tr><td class="p-4 font-semibold">Jumlah Murid & Sesi</td><td class="p-4">Maks 3 Murid / 10 Sesi</td><td class="p-4 font-bold">Tanpa Batas</td><td class="p-4 font-bold">Tanpa Batas</td></tr>
+          <tr><td class="p-4 font-semibold">Laporan WA Orang Tua</td><td class="p-4">✓</td><td class="p-4">✓</td><td class="p-4">✓</td></tr>
+          <tr><td class="p-4 font-semibold">Export CSV & Backup JSON</td><td class="p-4 text-stone-400">Terkunci</td><td class="p-4 text-emerald-600 font-bold">✓ Terbuka</td><td class="p-4 text-emerald-600 font-bold">✓ Terbuka</td></tr>
+          <tr><td class="p-4 font-semibold">Sinkronisasi Cloud Multi-Device</td><td class="p-4 text-stone-400">Lokal saja</td><td class="p-4 text-emerald-600 font-bold">✓ Otomatis</td><td class="p-4">Lokal (Offline-first)</td></tr>
+          <tr><td class="p-4 font-semibold">Masa Aktif</td><td class="p-4">7 Hari</td><td class="p-4">365 Hari</td><td class="p-4 font-bold text-emerald-600">Selamanya</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. Testimoni (Placeholder) -->
+  <section class="bg-orange-50/50 py-14 px-4">
+    <div class="max-w-6xl mx-auto space-y-6">
+      <div class="text-center">
+        <h2 class="text-2xl sm:text-3xl font-black">Kata Mereka yang Sudah Mengajar Lebih Tenang</h2>
+        <p class="text-xs text-[#7A685B] mt-1">*(Contoh testimoni — silakan ganti dengan testimoni pembeli asli Anda)*</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-3xl bg-white border border-orange-100 p-5 space-y-3">
+          <p class="text-xs text-[#5D4C40] italic">"Dulu sering lupa minggu lalu murid A belajar bab apa. Sekarang tinggal buka HP, langsung kelihatan materi & PR-nya. Orang tua juga senang dapat laporan WA rapi!"</p>
+          <p class="text-xs font-extrabold">— Kak Dinda, Guru Privat Matematika SD (Bandung)</p>
+        </div>
+        <div class="rounded-3xl bg-white border border-orange-100 p-5 space-y-3">
+          <p class="text-xs text-[#5D4C40] italic">"Fitur hitung honor & tagihan belum lunas sangat membantu. Saya pilih paket Lifetime karena sekali bayar dan jalan lancar walau sinyal di rumah murid agak susah."</p>
+          <p class="text-xs font-extrabold">— Mas Arif, Tutor Bahasa Inggris SMP/SMA (Surabaya)</p>
+        </div>
+        <div class="rounded-3xl bg-white border border-orange-100 p-5 space-y-3">
+          <p class="text-xs text-[#5D4C40] italic">"Tampilannya hangat dan ceria, tidak kaku seperti aplikasi akuntansi. Anak-anak juga suka lihat rating bintang semangat belajarnya!"</p>
+          <p class="text-xs font-extrabold">— Ibu Maya, Guru Calistung & Mengaji (Yogyakarta)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section id="faq" class="max-w-3xl mx-auto px-4 py-14 space-y-4">
+    <h2 class="text-2xl sm:text-3xl font-black text-center mb-6">Pertanyaan Umum (FAQ)</h2>
+    <details class="rounded-2xl bg-white border border-orange-200 p-4">
+      <summary class="font-extrabold text-sm cursor-pointer">Apa beda Lisensi 1 Tahun Cloud dan Lisensi Lifetime Lokal?</summary>
+      <p class="text-xs text-[#5D4C40] mt-2 leading-relaxed">Lisensi 1 Tahun Cloud menyimpan data Anda di server Supabase sehingga bisa dibuka dari HP maupun laptop secara sinkron. Lisensi Lifetime Lokal menyimpan data langsung di perangkat Anda (offline-first, tanpa login) dengan pembayaran sekali seumur hidup.</p>
+    </details>
+    <details class="rounded-2xl bg-white border border-orange-200 p-4">
+      <summary class="font-extrabold text-sm cursor-pointer">Apa yang terjadi jika masa Trial 7 Hari atau 1 Tahun habis?</summary>
+      <p class="text-xs text-[#5D4C40] mt-2 leading-relaxed">Data Anda TIDAK akan hilang! Aplikasi masuk ke Mode Baca Saja (Read-Only). Anda tetap bisa melihat seluruh riwayat murid & sesi, lalu bisa langsung lanjut menulis kembali setelah memasukkan kode lisensi.</p>
+    </details>
+    <details class="rounded-2xl bg-white border border-orange-200 p-4">
+      <summary class="font-extrabold text-sm cursor-pointer">Bagaimana jika saya ganti HP pada paket Lifetime Lokal?</summary>
+      <p class="text-xs text-[#5D4C40] mt-2 leading-relaxed">Anda bisa Export Backup JSON terlebih dahulu, lalu hubungi Admin melalui WhatsApp untuk me-reset perangkat lama pada kode Lifetime Anda agar bisa diaktifkan di HP baru.</p>
+    </details>
+  </section>
+
+  <!-- 9. Final CTA -->
+  <section class="max-w-4xl mx-auto px-4 pb-16">
+    <div class="rounded-3xl bg-gradient-to-br from-orange-500 to-amber-500 text-white p-8 text-center space-y-4 shadow-xl">
+      <h2 class="text-2xl sm:text-3xl font-black">Siap Mengajar Lebih Rapi & Profesional?</h2>
+      <p class="text-sm text-orange-50 max-w-xl mx-auto">Alur aktivasi super cepat: (1) Pesan paket pilihan Anda → (2) Terima kode lisensi via WhatsApp → (3) Masukkan kode di aplikasi & langsung aktif!</p>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <a data-lifetime-link href="#" target="_blank" class="px-6 py-3 rounded-2xl bg-white text-orange-600 font-extrabold text-sm shadow-md">
+          Ambil Lifetime (<span class="line-through text-stone-400">549rb</span> Rp 249rb)
+        </a>
+        <a data-yearly-link href="#" target="_blank" class="px-6 py-3 rounded-2xl bg-black/20 hover:bg-black/30 text-white font-extrabold text-sm">
+          Ambil 1 Tahun Cloud (<span class="line-through opacity-70">329rb</span> Rp 129rb)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center text-xs text-[#7A685B] pb-8">
+    © 2026 TeknoTeacher. Dibuat hangat untuk Guru Les Privat Indonesia.
+  </footer>
+
+  <script>
+    const CONFIG = {
+      APP_URL: 'https://teknoteacher.vercel.app',
+      WHATSAPP_NUMBER: '6281234567890',
+      YEARLY_CHECKOUT_URL: '',
+      LIFETIME_CHECKOUT_URL: ''
+    };
+
+    lucide.createIcons();
+
+    document.querySelectorAll('[data-app-link]').forEach(el => { el.href = CONFIG.APP_URL; });
+    const waBase = 'https://wa.me/' + CONFIG.WHATSAPP_NUMBER.replace(/\D/g, '') + '?text=';
+    document.querySelectorAll('[data-yearly-link]').forEach(el => {
+      el.href = CONFIG.YEARLY_CHECKOUT_URL || (waBase + encodeURIComponent('Halo Admin, saya mau pesan Lisensi 1 Tahun Cloud TeknoTeacher (Rp 129.000).'));
+    });
+    document.querySelectorAll('[data-lifetime-link]').forEach(el => {
+      el.href = CONFIG.LIFETIME_CHECKOUT_URL || (waBase + encodeURIComponent('Halo Admin, saya mau pesan Lisensi Lifetime Lokal TeknoTeacher (Rp 249.000).'));
+    });
+
+    function updateCountdown() {
+      const now = new Date();
+      const end = new Date();
+      end.setHours(23, 59, 59, 999);
+      const diff = Math.max(0, Math.floor((end - now) / 1000));
+      const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+      const s = String(diff % 60).padStart(2, '0');
+      const str = `${h}:${m}:${s}`;
+      document.querySelectorAll('.countdown-clock').forEach(el => { el.textContent = str; });
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>

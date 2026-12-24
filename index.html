@@ -1,0 +1,1655 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./assets/teknotemu-icon.png" />
+    <title>TeknoTemu — Solusi Aplikasi Praktis untuk Mengatasi Masalah Anda</title>
+    <meta
+      name="description"
+      content="Selamat datang di TeknoTemu. Temukan TeknoFinance, TeknoKost, TeknoTeacher, TeknoNews, dan ekosistem aplikasi lainnya. Butuh rekomendasi tools AI atau perangkat kerja? Kunjungi teknotemu.site."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              tekno: {
+                DEFAULT: '#1c8be3',
+                dark: '#1572bd',
+                soft: '#e8f4fd',
+              },
+              surface: {
+                DEFAULT: '#f4f7fb',
+              },
+              accent: {
+                DEFAULT: '#eab308',
+                dark: '#ca8a04',
+                soft: '#fef9c3',
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <style>
+      body {
+        background-color: #ffffff;
+        color: #0f172a;
+        overflow-x: hidden;
+      }
+
+      .hero-mosaic-mask {
+        -webkit-mask-image: radial-gradient(ellipse 80% 78% at 52% 50%, #000 50%, transparent 96%);
+        mask-image: radial-gradient(ellipse 80% 78% at 52% 50%, #000 50%, transparent 96%);
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Base transitions (GSAP handles scroll choreography) */
+      .reveal {
+        will-change: opacity, transform;
+      }
+
+      /* Continuous Float & Drift Animations (seperti video referensi) */
+      @keyframes floatY {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      @keyframes driftUp {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-14px);
+        }
+      }
+      @keyframes driftDown {
+        0%,
+        100% {
+          transform: translateY(-8px);
+        }
+        50% {
+          transform: translateY(10px);
+        }
+      }
+      @keyframes dashFlow {
+        to {
+          stroke-dashoffset: -48;
+        }
+      }
+      @keyframes pulseDot {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.85;
+        }
+        50% {
+          transform: scale(1.35);
+          opacity: 1;
+        }
+      }
+
+      .dash-flow {
+        stroke-dasharray: 8 8;
+        animation: dashFlow 2.2s linear infinite;
+      }
+      .pulse-dot {
+        animation: pulseDot 3s ease-in-out infinite;
+      }
+
+      /* Filter transition (hanya shadow/border agar tidak bentrok dengan GSAP transform/opacity) */
+      .product-card {
+        transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+      }
+    </style>
+  </head>
+  <body class="font-sans antialiased selection:bg-[#1c8be3]/20 selection:text-slate-900">
+    <!-- Top Scroll Progress Bar -->
+    <div
+      id="scroll-progress"
+      class="fixed top-0 left-0 right-0 h-[3px] z-50 origin-left scale-x-0 bg-gradient-to-r from-[#1c8be3] via-sky-400 to-[#eab308] pointer-events-none"
+    ></div>
+    <!-- ============================================================
+         CONFIG — Ubah URL di bagian <script> paling bawah bila perlu:
+         TEKNONEWS_URL, WHATSAPP_NUMBER
+         ============================================================ -->
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <img
+            src="./assets/teknotemu-icon.png"
+            alt="TeknoTemu"
+            class="w-10 h-10 rounded-full object-cover shadow-sm ring-2 ring-[#1c8be3]/15 group-hover:scale-105 transition duration-300"
+          />
+          <span class="font-extrabold text-xl tracking-tight leading-none whitespace-nowrap">
+            <span class="text-[#1c8be3]">Tekno</span><span class="text-[#eab308]">Temu</span>
+          </span>
+        </a>
+
+        <!-- Center Nav -->
+        <nav class="hidden md:flex items-center gap-9 text-sm font-semibold text-slate-600">
+          <a href="#beranda" class="nav-link relative text-slate-900 py-1">
+            Beranda
+            <span class="nav-dot absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#eab308]"></span>
+          </a>
+          <a href="#produk" class="nav-link relative hover:text-[#1c8be3] py-1 transition">Produk Kami</a>
+          <a href="#platform" class="nav-link relative hover:text-[#1c8be3] py-1 transition">Keunggulan</a>
+          <a href="#rekomendasi" class="nav-link relative hover:text-[#1c8be3] py-1 transition">Tools AI &amp; Gear</a>
+        </nav>
+
+        <!-- Right Icon Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a
+            href="#produk"
+            title="Cari Produk"
+            class="w-9 h-9 rounded-full hover:bg-[#f4f7fb] text-slate-600 hover:text-[#1c8be3] flex items-center justify-center transition"
+          >
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </a>
+          <a
+            href="https://teknotemu.site"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Kunjungi teknotemu.site"
+            class="w-9 h-9 rounded-full hover:bg-[#f4f7fb] text-slate-600 hover:text-[#1c8be3] flex items-center justify-center transition"
+          >
+            <i data-lucide="globe" class="w-4 h-4"></i>
+          </a>
+          <a
+            href="#testimoni"
+            title="Ulasan Pengguna"
+            class="hidden sm:flex w-9 h-9 rounded-full hover:bg-[#f4f7fb] text-slate-600 hover:text-[#eab308] items-center justify-center transition"
+          >
+            <i data-lucide="star" class="w-4 h-4"></i>
+          </a>
+          <a
+            href="https://teknotemu.site"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1c8be3] hover:bg-[#1572bd] text-white text-xs font-bold shadow-sm shadow-[#1c8be3]/25 transition"
+          >
+            teknotemu.site
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section id="beranda" class="pt-8 sm:pt-12 pb-16 overflow-hidden bg-gradient-to-b from-white via-white to-[#f4f7fb]/60">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-5 text-left reveal is-visible">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fef9c3] text-amber-800 text-xs font-bold mb-5 border border-[#eab308]/30">
+              <span class="w-2 h-2 rounded-full bg-[#eab308] animate-ping"></span>
+              Ekosistem Solusi Digital TeknoTemu
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.12] text-slate-900">
+              Selamat Datang<br />
+              di <span class="text-[#1c8be3]">TeknoTemu</span>
+            </h1>
+
+            <p class="mt-5 text-base sm:text-[17px] text-slate-500 leading-relaxed max-w-md">
+              Solusi digital praktis untuk mengatasi masalah harian &amp; bisnis Anda—dari keuangan, kost, mengajar,
+              hingga produktivitas kerja.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#produk"
+                class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#1c8be3] hover:bg-[#1572bd] text-white font-bold text-sm shadow-lg shadow-[#1c8be3]/30 hover:-translate-y-0.5 transition duration-200"
+              >
+                Jelajahi Produk
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="https://teknotemu.site"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-5 py-3.5 rounded-full bg-[#eab308] hover:bg-[#ca8a04] text-slate-950 font-extrabold text-sm shadow-md shadow-[#eab308]/25 hover:-translate-y-0.5 transition duration-200"
+              >
+                Tools AI &amp; Gear
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Tilted Animated Card Mosaic (Mouse-Parallax + Drift) -->
+          <div class="lg:col-span-7 relative" style="perspective: 1000px">
+            <div id="hero-mosaic" class="hero-mosaic-mask py-4">
+              <div class="grid grid-cols-3 gap-4 -rotate-6 scale-105 sm:scale-100">
+                <!-- Col 1 -->
+                <div class="space-y-4 pt-10 mosaic-col-1">
+                  <div class="rounded-3xl p-5 bg-[#f4f7fb] border border-slate-200/80 shadow-sm h-40 flex flex-col justify-between hover:scale-105 transition duration-300">
+                    <span class="w-9 h-9 rounded-2xl bg-[#1c8be3]/15 text-[#1c8be3] flex items-center justify-center">
+                      <i data-lucide="newspaper" class="w-5 h-5"></i>
+                    </span>
+                    <div>
+                      <div class="font-extrabold text-sm text-slate-900">TeknoNews</div>
+                      <div class="text-[11px] text-slate-500">Berita AI &amp; Tech</div>
+                    </div>
+                  </div>
+                  <div class="rounded-3xl p-5 bg-amber-50 border border-[#eab308]/30 shadow-sm h-44 flex flex-col justify-between hover:scale-105 transition duration-300">
+                    <span class="w-9 h-9 rounded-2xl bg-[#eab308]/20 text-amber-700 flex items-center justify-center">
+                      <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </span>
+                    <div>
+                      <div class="font-extrabold text-sm text-slate-900">TeknoTeacher</div>
+                      <div class="text-[11px] text-slate-500">Asisten Guru Privat</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Col 2 (Center Highlighted) -->
+                <div class="space-y-4 mosaic-col-2">
+                  <a
+                    href="./teknofinance/index.html"
+                    class="block rounded-3xl p-5 bg-gradient-to-br from-[#1c8be3] to-[#0f62a8] text-white shadow-xl shadow-[#1c8be3]/25 h-48 flex flex-col justify-between hover:scale-105 transition duration-300"
+                  >
+                    <div class="flex items-center justify-between">
+                      <span class="w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center">
+                        <i data-lucide="wallet" class="w-5 h-5"></i>
+                      </span>
+                      <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#eab308] text-slate-950">Aktif</span>
+                    </div>
+                    <div>
+                      <div class="font-extrabold text-base">TeknoFinance</div>
+                      <div class="text-xs text-sky-100 mt-0.5">Atur uang &amp; tabungan</div>
+                    </div>
+                  </a>
+
+                  <a
+                    href="./teknolife/index.html"
+                    class="block rounded-3xl p-5 bg-gradient-to-br from-[#eab308] to-amber-500 text-slate-950 shadow-xl shadow-[#eab308]/25 h-48 flex flex-col justify-between hover:scale-105 transition duration-300"
+                  >
+                    <div class="flex items-center justify-between">
+                      <span class="w-9 h-9 rounded-2xl bg-white/40 flex items-center justify-center">
+                        <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                      </span>
+                      <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-900 text-white">Aktif</span>
+                    </div>
+                    <div>
+                      <div class="font-extrabold text-base">TeknoLife</div>
+                      <div class="text-xs text-slate-800 mt-0.5">Atur tugas &amp; habit</div>
+                    </div>
+                  </a>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="space-y-4 pt-6 mosaic-col-3">
+                  <div class="rounded-3xl p-5 bg-[#f4f7fb] border border-slate-200/80 shadow-sm h-40 flex flex-col justify-between hover:scale-105 transition duration-300">
+                    <span class="w-9 h-9 rounded-2xl bg-[#1c8be3]/15 text-[#1c8be3] flex items-center justify-center">
+                      <i data-lucide="clapperboard" class="w-5 h-5"></i>
+                    </span>
+                    <div>
+                      <div class="font-extrabold text-sm text-slate-900">TeknoStudio</div>
+                      <div class="text-[11px] text-slate-500">Konten &amp; Kreatif</div>
+                    </div>
+                  </div>
+                  <a
+                    href="./teknokost/index.html"
+                    class="block rounded-3xl p-5 bg-slate-900 text-white shadow-xl h-44 flex flex-col justify-between hover:scale-105 transition duration-300"
+                  >
+                    <div class="flex items-center justify-between">
+                      <span class="w-9 h-9 rounded-2xl bg-white/15 text-[#eab308] flex items-center justify-center">
+                        <i data-lucide="building-2" class="w-5 h-5"></i>
+                      </span>
+                      <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#1c8be3] text-white">Aktif</span>
+                    </div>
+                    <div>
+                      <div class="font-extrabold text-base">TeknoKost</div>
+                      <div class="text-xs text-slate-300 mt-0.5">Tagihan WA 1 klik</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 3-Column Feature Strip -->
+        <div class="mt-12 pt-8 border-t border-slate-200/70 grid sm:grid-cols-3 gap-6 reveal">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-[#f4f7fb] border border-slate-200 flex items-center justify-center text-[#1c8be3] shrink-0">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs text-slate-400 font-medium">Total Ekosistem</div>
+              <div class="text-xl font-extrabold text-slate-900">
+                <span data-count-to="15">0</span> Produk
+              </div>
+            </div>
+          </div>
+
+          <a href="#produk" class="flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-full bg-[#e8f4fd] text-[#1c8be3] flex items-center justify-center shrink-0 group-hover:scale-110 transition duration-300">
+              <i data-lucide="rocket" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-900 group-hover:text-[#1c8be3] transition">
+                Mulai pakai sekarang
+              </div>
+              <div class="text-xs text-slate-500">Gratis 7 hari untuk Uji Coba</div>
+            </div>
+          </a>
+
+          <a
+            href="https://teknotemu.site"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-4 group"
+          >
+            <div class="w-12 h-12 rounded-full bg-[#fef9c3] text-amber-700 flex items-center justify-center shrink-0 group-hover:scale-110 transition duration-300">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-900 group-hover:text-[#1c8be3] transition">
+                Rekomendasi Tools AI &amp; Gear
+              </div>
+              <div class="text-xs text-slate-500">Kunjungi teknotemu.site →</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Product Showcase Section -->
+    <section id="produk" class="py-16 sm:py-22 bg-white">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            15+ solusi digital<br />
+            siap atasi <span class="text-[#1c8be3]">masalah Anda</span>
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-500">
+            Pilih aplikasi yang sesuai dengan kebutuhan Anda hari ini, atau pantau produk baru yang sedang kami siapkan.
+          </p>
+
+          <!-- Filter Pills -->
+          <div class="mt-7 inline-flex p-1.5 rounded-full bg-[#f4f7fb] border border-slate-200/80">
+            <button
+              type="button"
+              data-filter="all"
+              class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-[#1c8be3] text-white shadow-sm transition"
+            >
+              Semua (15)
+            </button>
+            <button
+              type="button"
+              data-filter="ready"
+              class="filter-btn px-4 py-2 rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 transition"
+            >
+              Tersedia (4)
+            </button>
+            <button
+              type="button"
+              data-filter="soon"
+              class="filter-btn px-4 py-2 rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 transition"
+            >
+              Coming Soon (11)
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 1. TeknoFinance -->
+          <article
+            data-status="ready"
+            class="product-card reveal group relative rounded-3xl p-6 bg-[#f4f7fb] hover:bg-white border border-slate-200/80 hover:border-[#1c8be3]/50 shadow-sm hover:shadow-xl hover:-translate-y-1.5 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white shadow-sm text-[11px] font-bold text-[#1c8be3]">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Tersedia
+                </span>
+                <span class="text-xs font-bold text-slate-400">#01</span>
+              </div>
+
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#1c8be3] text-white flex items-center justify-center shadow-md shadow-[#1c8be3]/25 group-hover:scale-110 group-hover:-rotate-3 transition duration-300">
+                  <i data-lucide="wallet" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">TeknoFinance</h3>
+                  <p class="text-xs font-semibold text-[#1c8be3]">Keuangan Pribadi &amp; Tabungan</p>
+                </div>
+              </div>
+
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Catat pemasukan &amp; pengeluaran Rupiah, atur anggaran bulanan, pantau portofolio aset, dan capai target
+                tabungan tanpa ribet.
+              </p>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between pt-4 border-t border-slate-200/70">
+              <span class="text-xs font-semibold text-slate-500">Gratis coba 7 hari</span>
+              <a
+                href="./teknofinance/index.html"
+                class="inline-flex items-center gap-2 pl-4 pr-2 py-1.5 rounded-full bg-[#1c8be3] hover:bg-[#1572bd] text-white text-xs font-bold shadow-sm transition"
+              >
+                Buka Sales Page
+                <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-0.5 transition">
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. TeknoKost -->
+          <article
+            data-status="ready"
+            style="transition-delay: 60ms"
+            class="product-card reveal group relative rounded-3xl p-6 bg-[#f4f7fb] hover:bg-white border border-slate-200/80 hover:border-[#1c8be3]/50 shadow-sm hover:shadow-xl hover:-translate-y-1.5 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white shadow-sm text-[11px] font-bold text-[#1c8be3]">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Tersedia
+                </span>
+                <span class="text-xs font-bold text-slate-400">#02</span>
+              </div>
+
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#1c8be3] text-white flex items-center justify-center shadow-md shadow-[#1c8be3]/25 group-hover:scale-110 group-hover:-rotate-3 transition duration-300">
+                  <i data-lucide="building-2" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">TeknoKost</h3>
+                  <p class="text-xs font-semibold text-[#1c8be3]">Manajemen Kost &amp; Tagihan WA</p>
+                </div>
+              </div>
+
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Kelola kamar, data penyewa, tagihan bulanan, omzet bersih, dan kirim pengingat tagihan WhatsApp dalam 1
+                klik.
+              </p>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between pt-4 border-t border-slate-200/70">
+              <span class="text-xs font-semibold text-slate-500">Gratis coba 7 hari</span>
+              <a
+                href="./teknokost/index.html"
+                class="inline-flex items-center gap-2 pl-4 pr-2 py-1.5 rounded-full bg-[#1c8be3] hover:bg-[#1572bd] text-white text-xs font-bold shadow-sm transition"
+              >
+                Buka Sales Page
+                <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-0.5 transition">
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. TeknoTeacher (Coming Soon) -->
+          <article
+            data-status="soon"
+            style="transition-delay: 120ms"
+            class="product-card reveal group rounded-3xl p-6 bg-white hover:bg-[#f4f7fb] border border-slate-200/90 hover:border-[#eab308]/60 hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fef9c3] text-[11px] font-bold text-amber-800">
+                  Coming Soon
+                </span>
+                <span class="text-xs font-bold text-slate-400">#03</span>
+              </div>
+
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4f7fb] text-[#1c8be3] flex items-center justify-center group-hover:scale-110 transition duration-300">
+                  <i data-lucide="book-open" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">TeknoTeacher</h3>
+                  <p class="text-xs font-semibold text-slate-500">Asisten Guru Les Privat</p>
+                </div>
+              </div>
+
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Catat jadwal les, absensi siswa, progres belajar, hingga rekap honor bulanan &amp; laporan orang tua
+                secara otomatis.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+              <button
+                type="button"
+                onclick="requestWaitlist('TeknoTeacher')"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f4f7fb] hover:bg-[#eab308] text-slate-700 hover:text-slate-950 text-xs font-bold transition"
+              >
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                Kabari Saat Rilis
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. TeknoNews -->
+          <article
+            data-status="ready"
+            class="product-card reveal group relative rounded-3xl p-6 bg-[#f4f7fb] hover:bg-white border border-slate-200/80 hover:border-[#1c8be3]/50 shadow-sm hover:shadow-xl hover:-translate-y-1.5 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white shadow-sm text-[11px] font-bold text-[#1c8be3]">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Tersedia
+                </span>
+                <span class="text-xs font-bold text-slate-400">#04</span>
+              </div>
+
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#1c8be3] text-white flex items-center justify-center shadow-md shadow-[#1c8be3]/25 group-hover:scale-110 group-hover:-rotate-3 transition duration-300">
+                  <i data-lucide="newspaper" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">TeknoNews</h3>
+                  <p class="text-xs font-semibold text-[#1c8be3]">Portal Berita Tech &amp; AI</p>
+                </div>
+              </div>
+
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Ringkasan berita teknologi, AI, dan tren digital terkurasi agar Anda selalu update tanpa tenggelam di
+                banyak tab.
+              </p>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between pt-4 border-t border-slate-200/70">
+              <span class="text-xs font-semibold text-slate-500">Akses gratis</span>
+              <a
+                data-teknonews-link
+                href="https://teknotemu.site"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 pl-4 pr-2 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition"
+              >
+                Kunjungi Portal
+                <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center">
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. TeknoBrain (Coming Soon) -->
+          <article
+            data-status="soon"
+            style="transition-delay: 60ms"
+            class="product-card reveal group rounded-3xl p-6 bg-white hover:bg-[#f4f7fb] border border-slate-200/90 hover:border-[#eab308]/60 hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fef9c3] text-[11px] font-bold text-amber-800">
+                  Coming Soon
+                </span>
+                <span class="text-xs font-bold text-slate-400">#05</span>
+              </div>
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4f7fb] text-[#1c8be3] flex items-center justify-center group-hover:scale-110 transition duration-300">
+                  <i data-lucide="brain" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">TeknoBrain</h3>
+                  <p class="text-xs font-semibold text-slate-500">Second Brain &amp; Catatan AI</p>
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Simpan ide, rangkum pengetahuan, dan kelola catatan pintar berbasis AI agar tidak ada hal penting yang
+                terlupakan.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+              <button
+                type="button"
+                onclick="requestWaitlist('TeknoBrain')"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f4f7fb] hover:bg-[#eab308] text-slate-700 hover:text-slate-950 text-xs font-bold transition"
+              >
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                Kabari Saat Rilis
+              </button>
+            </div>
+          </article>
+
+          <!-- 6. TeknoCar (Coming Soon) -->
+          <article
+            data-status="soon"
+            style="transition-delay: 120ms"
+            class="product-card reveal group rounded-3xl p-6 bg-white hover:bg-[#f4f7fb] border border-slate-200/90 hover:border-[#eab308]/60 hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fef9c3] text-[11px] font-bold text-amber-800">
+                  Coming Soon
+                </span>
+                <span class="text-xs font-bold text-slate-400">#06</span>
+              </div>
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4f7fb] text-[#1c8be3] flex items-center justify-center group-hover:scale-110 transition duration-300">
+                  <i data-lucide="car" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">TeknoCar</h3>
+                  <p class="text-xs font-semibold text-slate-500">Manajemen Rental Mobil</p>
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Kelola armada mobil, jadwal sewa lepas kunci atau dengan sopir, data penyewa, status pembayaran, serta
+                pengingat servis &amp; pajak unit.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+              <button
+                type="button"
+                onclick="requestWaitlist('TeknoCar')"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f4f7fb] hover:bg-[#eab308] text-slate-700 hover:text-slate-950 text-xs font-bold transition"
+              >
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                Kabari Saat Rilis
+              </button>
+            </div>
+          </article>
+
+          <!-- 7. TeknoHiking (Coming Soon) -->
+          <article
+            data-status="soon"
+            class="product-card reveal group rounded-3xl p-6 bg-white hover:bg-[#f4f7fb] border border-slate-200/90 hover:border-[#eab308]/60 hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fef9c3] text-[11px] font-bold text-amber-800">
+                  Coming Soon
+                </span>
+                <span class="text-xs font-bold text-slate-400">#07</span>
+              </div>
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4f7fb] text-[#1c8be3] flex items-center justify-center group-hover:scale-110 transition duration-300">
+                  <i data-lucide="mountain" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">TeknoHiking</h3>
+                  <p class="text-xs font-semibold text-slate-500">Perencana Pendakian &amp; Logistik</p>
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Checklist perlengkapan wajib, estimasi logistik tim, dan catatan jalur pendakian agar trip gunung lebih
+                aman.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+              <button
+                type="button"
+                onclick="requestWaitlist('TeknoHiking')"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f4f7fb] hover:bg-[#eab308] text-slate-700 hover:text-slate-950 text-xs font-bold transition"
+              >
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                Kabari Saat Rilis
+              </button>
+            </div>
+          </article>
+
+          <!-- 8. TeknoLife (Coming Soon) -->
+          <!-- 8. TeknoLife -->
+          <article
+            data-status="ready"
+            style="transition-delay: 60ms"
+            class="product-card reveal group relative rounded-3xl p-6 bg-[#f4f7fb] hover:bg-white border border-slate-200/80 hover:border-[#1c8be3]/50 shadow-sm hover:shadow-xl hover:-translate-y-1.5 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white shadow-sm text-[11px] font-bold text-[#1c8be3]">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Tersedia
+                </span>
+                <span class="text-xs font-bold text-slate-400">#08</span>
+              </div>
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#1c8be3] text-white flex items-center justify-center shadow-md shadow-[#1c8be3]/25 group-hover:scale-110 group-hover:-rotate-3 transition duration-300">
+                  <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">TeknoLife</h3>
+                  <p class="text-xs font-semibold text-[#1c8be3]">Personal Life Manager PWA</p>
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Atur to-do list, kalender, habit tracker, target hidup jangka pendek &amp; panjang, serta evaluasi
+                produktivitas dalam satu aplikasi ringan.
+              </p>
+            </div>
+            <div class="mt-6 flex items-center justify-between pt-4 border-t border-slate-200/70">
+              <span class="text-xs font-semibold text-slate-500">Gratis coba 7 hari</span>
+              <a
+                href="./teknolife/index.html"
+                class="inline-flex items-center gap-2 pl-4 pr-2 py-1.5 rounded-full bg-[#1c8be3] hover:bg-[#1572bd] text-white text-xs font-bold shadow-sm transition"
+              >
+                Buka Sales Page
+                <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-0.5 transition">
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 9. TeknoPos (Coming Soon) -->
+          <article
+            data-status="soon"
+            style="transition-delay: 120ms"
+            class="product-card reveal group rounded-3xl p-6 bg-white hover:bg-[#f4f7fb] border border-slate-200/90 hover:border-[#eab308]/60 hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fef9c3] text-[11px] font-bold text-amber-800">
+                  Coming Soon
+                </span>
+                <span class="text-xs font-bold text-slate-400">#09</span>
+              </div>
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4f7fb] text-[#1c8be3] flex items-center justify-center group-hover:scale-110 transition duration-300">
+                  <i data-lucide="store" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">TeknoPos</h3>
+                  <p class="text-xs font-semibold text-slate-500">Kasir Ringan UMKM &amp; Toko</p>
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Aplikasi Point of Sale cepat untuk UMKM &amp; toko ritel—catat transaksi, pantau stok, dan laporan laba
+                harian.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+              <button
+                type="button"
+                onclick="requestWaitlist('TeknoPos')"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f4f7fb] hover:bg-[#eab308] text-slate-700 hover:text-slate-950 text-xs font-bold transition"
+              >
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                Kabari Saat Rilis
+              </button>
+            </div>
+          </article>
+
+          <!-- 10. TeknoTravel (Coming Soon) -->
+          <article
+            data-status="soon"
+            class="product-card reveal group rounded-3xl p-6 bg-white hover:bg-[#f4f7fb] border border-slate-200/90 hover:border-[#eab308]/60 hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fef9c3] text-[11px] font-bold text-amber-800">
+                  Coming Soon
+                </span>
+                <span class="text-xs font-bold text-slate-400">#10</span>
+              </div>
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4f7fb] text-[#1c8be3] flex items-center justify-center group-hover:scale-110 transition duration-300">
+                  <i data-lucide="map-pinned" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">TeknoTravel</h3>
+                  <p class="text-xs font-semibold text-slate-500">Itinerary &amp; Bujet Liburan</p>
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Susun itinerary perjalanan, hitung estimasi bujet, daftar barang bawaan, dan patungan biaya grup tanpa
+                drama.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+              <button
+                type="button"
+                onclick="requestWaitlist('TeknoTravel')"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f4f7fb] hover:bg-[#eab308] text-slate-700 hover:text-slate-950 text-xs font-bold transition"
+              >
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                Kabari Saat Rilis
+              </button>
+            </div>
+          </article>
+
+          <!-- 11. TeknoStudio (Coming Soon) -->
+          <article
+            data-status="soon"
+            style="transition-delay: 60ms"
+            class="product-card reveal group rounded-3xl p-6 bg-white hover:bg-[#f4f7fb] border border-slate-200/90 hover:border-[#eab308]/60 hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fef9c3] text-[11px] font-bold text-amber-800">
+                  Coming Soon
+                </span>
+                <span class="text-xs font-bold text-slate-400">#11</span>
+              </div>
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4f7fb] text-[#1c8be3] flex items-center justify-center group-hover:scale-110 transition duration-300">
+                  <i data-lucide="clapperboard" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">TeknoStudio</h3>
+                  <p class="text-xs font-semibold text-slate-500">Workspace Konten &amp; Kreatif</p>
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Workspace kreatif untuk produksi konten digital, manajemen aset visual, dan automasi materi promosi
+                lebih cepat.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+              <button
+                type="button"
+                onclick="requestWaitlist('TeknoStudio')"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f4f7fb] hover:bg-[#eab308] text-slate-700 hover:text-slate-950 text-xs font-bold transition"
+              >
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                Kabari Saat Rilis
+              </button>
+            </div>
+          </article>
+
+          <!-- 12. TeknoDocs (Coming Soon) -->
+          <article
+            data-status="soon"
+            style="transition-delay: 120ms"
+            class="product-card reveal group rounded-3xl p-6 bg-white hover:bg-[#f4f7fb] border border-slate-200/90 hover:border-[#eab308]/60 hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fef9c3] text-[11px] font-bold text-amber-800">
+                  Coming Soon
+                </span>
+                <span class="text-xs font-bold text-slate-400">#12</span>
+              </div>
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4f7fb] text-[#1c8be3] flex items-center justify-center group-hover:scale-110 transition duration-300">
+                  <i data-lucide="file-text" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">TeknoDocs</h3>
+                  <p class="text-xs font-semibold text-slate-500">Dokumen, Invoice &amp; SOP</p>
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Pembuat dokumen kerja, invoice, surat penawaran, dan SOP bisnis siap pakai yang rapi dalam hitungan
+                menit.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+              <button
+                type="button"
+                onclick="requestWaitlist('TeknoDocs')"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f4f7fb] hover:bg-[#eab308] text-slate-700 hover:text-slate-950 text-xs font-bold transition"
+              >
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                Kabari Saat Rilis
+              </button>
+            </div>
+          </article>
+
+          <!-- 13. TeknoRT (Coming Soon) -->
+          <article
+            data-status="soon"
+            class="product-card reveal group rounded-3xl p-6 bg-white hover:bg-[#f4f7fb] border border-slate-200/90 hover:border-[#eab308]/60 hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fef9c3] text-[11px] font-bold text-amber-800">
+                  Coming Soon
+                </span>
+                <span class="text-xs font-bold text-slate-400">#13</span>
+              </div>
+
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4f7fb] text-[#1c8be3] flex items-center justify-center group-hover:scale-110 transition duration-300">
+                  <i data-lucide="users" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">TeknoRT</h3>
+                  <p class="text-xs font-semibold text-slate-500">Manajemen Warga &amp; Kas RT</p>
+                </div>
+              </div>
+
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Kelola data warga, iuran bulanan, laporan kas transparan, pengumuman lingkungan, hingga pengajuan surat
+                pengantar RT secara digital.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+              <button
+                type="button"
+                onclick="requestWaitlist('TeknoRT')"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f4f7fb] hover:bg-[#eab308] text-slate-700 hover:text-slate-950 text-xs font-bold transition"
+              >
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                Kabari Saat Rilis
+              </button>
+            </div>
+          </article>
+
+          <!-- 14. TeknoWedding (Coming Soon) -->
+          <article
+            data-status="soon"
+            style="transition-delay: 60ms"
+            class="product-card reveal group rounded-3xl p-6 bg-white hover:bg-[#f4f7fb] border border-slate-200/90 hover:border-[#eab308]/60 hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fef9c3] text-[11px] font-bold text-amber-800">
+                  Coming Soon
+                </span>
+                <span class="text-xs font-bold text-slate-400">#14</span>
+              </div>
+
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4f7fb] text-[#1c8be3] flex items-center justify-center group-hover:scale-110 transition duration-300">
+                  <i data-lucide="heart" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">TeknoWedding</h3>
+                  <p class="text-xs font-semibold text-slate-500">Perencana Pernikahan &amp; RSVP</p>
+                </div>
+              </div>
+
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Atur bujet pernikahan, daftar tamu &amp; konfirmasi RSVP, rundown acara, serta checklist vendor supaya
+                hari bahagia berjalan tenang tanpa drama.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+              <button
+                type="button"
+                onclick="requestWaitlist('TeknoWedding')"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f4f7fb] hover:bg-[#eab308] text-slate-700 hover:text-slate-950 text-xs font-bold transition"
+              >
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                Kabari Saat Rilis
+              </button>
+            </div>
+          </article>
+
+          <!-- 15. TeknoRental (Coming Soon) -->
+          <article
+            data-status="soon"
+            style="transition-delay: 120ms"
+            class="product-card reveal group rounded-3xl p-6 bg-white hover:bg-[#f4f7fb] border border-slate-200/90 hover:border-[#eab308]/60 hover:shadow-lg hover:-translate-y-1 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fef9c3] text-[11px] font-bold text-amber-800">
+                  Coming Soon
+                </span>
+                <span class="text-xs font-bold text-slate-400">#15</span>
+              </div>
+              <div class="mt-5 flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#f4f7fb] text-[#1c8be3] flex items-center justify-center group-hover:scale-110 transition duration-300">
+                  <i data-lucide="package-check" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">TeknoRental</h3>
+                  <p class="text-xs font-semibold text-slate-500">Rental Peralatan &amp; Barang</p>
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                Kelola stok barang sewaan seperti kamera, sound system, atau perlengkapan lainnya—pantau jadwal booking,
+                data penyewa, pengembalian, dan nota sewa tanpa bentrok.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+              <button
+                type="button"
+                onclick="requestWaitlist('TeknoRental')"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f4f7fb] hover:bg-[#eab308] text-slate-700 hover:text-slate-950 text-xs font-bold transition"
+              >
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                Kabari Saat Rilis
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Floating Ecosystem Section (Flowing Animated Dashed Line + Floating Cards) -->
+    <section class="py-16 sm:py-24 overflow-hidden relative bg-[#f4f7fb]/60">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 relative">
+        <div class="text-center max-w-xl mx-auto relative z-10 reveal">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            Dirancang untuk mengatasi<br />
+            <span class="text-[#1c8be3]">masalah nyata Anda</span>
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-500">
+            Setiap aplikasi TeknoTemu fokus membereskan satu masalah spesifik agar hidup &amp; bisnis Anda jauh lebih
+            teratur.
+          </p>
+        </div>
+
+        <div class="relative mt-14">
+          <svg
+            class="hidden md:block absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-28 pointer-events-none"
+            viewBox="0 0 1000 100"
+            fill="none"
+          >
+            <path
+              class="dash-flow"
+              d="M0 55 C 150 15, 280 90, 460 45 C 640 0, 780 85, 1000 40"
+              stroke="#1c8be3"
+              stroke-opacity="0.35"
+              stroke-width="2.5"
+            />
+          </svg>
+          <span class="hidden md:block pulse-dot absolute -top-4 left-24 w-3 h-3 rounded-full bg-[#1c8be3]"></span>
+          <span class="hidden md:block pulse-dot absolute top-8 right-28 w-4 h-4 rounded-full bg-[#eab308]"></span>
+          <span class="hidden md:block pulse-dot absolute -bottom-6 left-1/3 w-3.5 h-3.5 rounded-full bg-[#1c8be3]"></span>
+          <span class="hidden md:block pulse-dot absolute -bottom-4 right-1/4 w-2.5 h-2.5 rounded-full bg-[#eab308]"></span>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-5 relative z-10">
+            <div class="float-card bg-white rounded-3xl p-5 shadow-lg shadow-slate-200/70 border border-slate-100 text-center -rotate-2 hover:rotate-0 hover:scale-105 transition duration-300">
+              <div class="w-14 h-14 mx-auto rounded-full bg-[#e8f4fd] text-[#1c8be3] flex items-center justify-center">
+                <i data-lucide="wallet" class="w-6 h-6"></i>
+              </div>
+              <div class="mt-3 font-extrabold text-sm text-slate-900">Keuangan Bocor</div>
+              <span class="inline-block mt-1.5 px-3 py-0.5 rounded-full bg-[#f4f7fb] text-[11px] font-semibold text-[#1c8be3]">
+                TeknoFinance
+              </span>
+            </div>
+
+            <div class="float-card-delay bg-white rounded-3xl p-5 shadow-lg shadow-slate-200/70 border border-slate-100 text-center rotate-2 md:mt-8 hover:rotate-0 hover:scale-105 transition duration-300">
+              <div class="w-14 h-14 mx-auto rounded-full bg-[#e8f4fd] text-[#1c8be3] flex items-center justify-center">
+                <i data-lucide="building-2" class="w-6 h-6"></i>
+              </div>
+              <div class="mt-3 font-extrabold text-sm text-slate-900">Tagihan Kost Telat</div>
+              <span class="inline-block mt-1.5 px-3 py-0.5 rounded-full bg-[#f4f7fb] text-[11px] font-semibold text-[#1c8be3]">
+                TeknoKost
+              </span>
+            </div>
+
+            <div class="float-card bg-white rounded-3xl p-5 shadow-lg shadow-slate-200/70 border border-slate-100 text-center -rotate-1 hover:rotate-0 hover:scale-105 transition duration-300">
+              <div class="w-14 h-14 mx-auto rounded-full bg-[#fef9c3] text-amber-700 flex items-center justify-center">
+                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+              </div>
+              <div class="mt-3 font-extrabold text-sm text-slate-900">Target Hidup Berantakan</div>
+              <span class="inline-block mt-1.5 px-3 py-0.5 rounded-full bg-[#f4f7fb] text-[11px] font-semibold text-slate-700">
+                TeknoLife
+              </span>
+            </div>
+
+            <div class="float-card-delay bg-white rounded-3xl p-5 shadow-lg shadow-slate-200/70 border border-slate-100 text-center rotate-2 md:mt-6 hover:rotate-0 hover:scale-105 transition duration-300">
+              <div class="w-14 h-14 mx-auto rounded-full bg-[#fef9c3] text-amber-700 flex items-center justify-center">
+                <i data-lucide="cpu" class="w-6 h-6"></i>
+              </div>
+              <div class="mt-3 font-extrabold text-sm text-slate-900">Bingung Pilih Tools</div>
+              <span class="inline-block mt-1.5 px-3 py-0.5 rounded-full bg-[#f4f7fb] text-[11px] font-semibold text-slate-700">
+                teknotemu.site
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Bento Grid "Platform Terbaik" + CTA Tools AI & Perangkat Kerja -->
+    <section id="platform" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-xl mx-auto reveal">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">Platform Terbaik</h2>
+          <p class="mt-3 text-sm text-slate-500 leading-relaxed">
+            Tanpa biaya langganan mahal, tanpa fitur yang membingungkan—dibuat agar Anda bisa langsung produktif di
+            hari pertama.
+          </p>
+        </div>
+
+        <div class="mt-10 grid md:grid-cols-12 gap-5">
+          <!-- Card 1 -->
+          <div class="reveal md:col-span-5 rounded-3xl p-7 bg-[#f4f7fb] border border-slate-200/70 hover:border-[#1c8be3]/40 hover:-translate-y-1 transition duration-300 flex flex-col justify-between min-h-[220px]">
+            <div>
+              <span class="text-xs font-bold text-[#1c8be3]">Akses dari perangkat apa saja</span>
+              <h3 class="mt-3 text-2xl font-extrabold text-slate-900 leading-snug">
+                Buka aplikasi dengan mudah langsung dari browser Anda!
+              </h3>
+            </div>
+            <div class="mt-6 flex items-center gap-2 text-xs font-semibold text-slate-600">
+              <i data-lucide="smartphone" class="w-4 h-4 text-[#1c8be3]"></i>
+              Ringan di HP, Tablet &amp; Laptop
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            style="transition-delay: 80ms"
+            class="reveal md:col-span-7 rounded-3xl p-7 bg-[#e8f4fd] border border-[#1c8be3]/20 hover:-translate-y-1 transition duration-300 flex flex-col justify-between min-h-[220px]"
+          >
+            <div>
+              <span class="text-xs font-bold text-[#1c8be3]">Fokus pada Solusi</span>
+              <h3 class="mt-3 text-2xl font-extrabold text-slate-900 leading-snug">
+                Satu ekosistem praktis untuk merapikan urusan pribadi hingga bisnis Anda
+              </h3>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="reveal md:col-span-6 rounded-3xl p-7 bg-[#f4f7fb] border border-slate-200/70 hover:border-[#1c8be3]/40 hover:-translate-y-1 transition duration-300 flex flex-col justify-between min-h-[210px]">
+            <div>
+              <span class="text-xs font-bold text-[#1c8be3]">Hemat &amp; Transparan</span>
+              <h3 class="mt-3 text-2xl font-extrabold text-slate-900 leading-snug">
+                Semua solusi dalam satu tempat dengan lisensi fleksibel
+              </h3>
+            </div>
+            <p class="mt-4 text-xs text-slate-600">
+              Coba gratis 7 hari dulu, lalu pilih paket Cloud tahunan atau Lifetime lokal sesuai kebutuhan.
+            </p>
+          </div>
+
+          <!-- Card 4: Dedicated CTA Tools AI & Perangkat Kerja -->
+          <div
+            id="rekomendasi"
+            style="transition-delay: 80ms"
+            class="reveal md:col-span-6 rounded-3xl p-7 bg-gradient-to-br from-[#fef9c3] via-amber-50 to-white border border-[#eab308]/40 hover:-translate-y-1 transition duration-300 flex flex-col justify-between min-h-[210px]"
+          >
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-800">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#eab308]"></i>
+                Kurasi TeknoTemu
+              </span>
+              <h3 class="mt-3 text-2xl font-extrabold text-slate-900 leading-snug">
+                Butuh rekomendasi tools AI atau perangkat kerja?
+              </h3>
+              <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                Temukan ulasan tools AI, software produktivitas, dan gear kerja terbaik yang sudah kami uji.
+              </p>
+            </div>
+            <div class="mt-5">
+              <a
+                href="https://teknotemu.site"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#eab308] hover:bg-[#ca8a04] text-slate-950 text-xs font-extrabold shadow-md shadow-[#eab308]/25 transition"
+              >
+                Kunjungi teknotemu.site
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Testimonials Section -->
+    <section id="testimoni" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex items-end justify-between gap-4 reveal">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            Apa kata pengguna<br />
+            tentang kami
+          </h2>
+
+          <div class="flex items-center gap-2.5">
+            <button
+              type="button"
+              onclick="scrollTestimonials(-1)"
+              aria-label="Sebelumnya"
+              class="w-10 h-10 rounded-full bg-[#f4f7fb] hover:bg-[#1c8be3] hover:text-white text-slate-700 flex items-center justify-center transition"
+            >
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button
+              type="button"
+              onclick="scrollTestimonials(1)"
+              aria-label="Berikutnya"
+              class="w-10 h-10 rounded-full bg-[#fef9c3] hover:bg-[#eab308] text-slate-900 flex items-center justify-center transition"
+            >
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="testimonial-track" class="mt-10 flex gap-5 overflow-x-auto no-scrollbar scroll-smooth pb-2 reveal">
+          <!-- Review 1 -->
+          <div class="min-w-[290px] sm:min-w-[330px] flex-1 bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-[#1c8be3]/40 shadow-sm hover:shadow-md transition">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-[#e8f4fd] text-[#1c8be3] font-extrabold text-sm flex items-center justify-center">
+                RA
+              </div>
+              <div>
+                <div class="font-bold text-sm text-slate-900">Rizky Aditya</div>
+                <div class="text-xs text-slate-400">Pengguna TeknoFinance • Jakarta</div>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center gap-1 text-[#eab308]">
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+              Dulu selalu bingung uang gaji habis ke mana. Pakai TeknoFinance tiap transaksi langsung rapi per pos
+              anggaran dan target tabungan jadi kelihatan jelas.
+            </p>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="min-w-[290px] sm:min-w-[330px] flex-1 bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-[#1c8be3]/40 shadow-sm hover:shadow-md transition">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-[#e8f4fd] text-[#1c8be3] font-extrabold text-sm flex items-center justify-center">
+                DW
+              </div>
+              <div>
+                <div class="font-bold text-sm text-slate-900">Dewi Wulandari</div>
+                <div class="text-xs text-slate-400">Pemilik 18 Kamar • Yogyakarta</div>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center gap-1 text-[#eab308]">
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+              Fitur kirim tagihan WhatsApp 1 klik di TeknoKost sangat membantu. Tidak perlu lagi catat manual di buku
+              atau lupa siapa yang belum bayar bulan ini.
+            </p>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="min-w-[290px] sm:min-w-[330px] flex-1 bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-[#1c8be3]/40 shadow-sm hover:shadow-md transition">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-[#fef9c3] text-amber-800 font-extrabold text-sm flex items-center justify-center">
+                NA
+              </div>
+              <div>
+                <div class="font-bold text-sm text-slate-900">Nadia Aulia</div>
+                <div class="text-xs text-slate-400">Guru Les Privat • Bandung</div>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center gap-1 text-[#eab308]">
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+              TeknoTeacher bikin jadwal mengajar dan rekap absensi murid jadi super teratur. Orang tua murid juga
+              senang karena laporan belajarnya jelas.
+            </p>
+          </div>
+
+          <!-- Review 4 -->
+          <div class="min-w-[290px] sm:min-w-[330px] flex-1 bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-[#1c8be3]/40 shadow-sm hover:shadow-md transition">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-[#fef9c3] text-amber-800 font-extrabold text-sm flex items-center justify-center">
+                BF
+              </div>
+              <div>
+                <div class="font-bold text-sm text-slate-900">Bagas Pratama</div>
+                <div class="text-xs text-slate-400">Pembaca teknotemu.site • Surabaya</div>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center gap-1 text-[#eab308]">
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-[#eab308]"></i>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+              Sering cek teknotemu.site kalau lagi cari rekomendasi tools AI dan perangkat kerja yang worth it.
+              Ulasannya singkat, jujur, dan langsung ke intinya.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Footer (Second Color #f4f7fb) -->
+    <footer class="bg-[#f4f7fb] text-slate-600 pt-14 pb-10 border-t border-slate-200/80">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row justify-between gap-10">
+          <!-- Left Brand -->
+          <div class="max-w-xs">
+            <a href="#" class="inline-flex items-center gap-2.5 group">
+              <img
+                src="./assets/teknotemu-icon.png"
+                alt="TeknoTemu"
+                class="w-10 h-10 rounded-full object-cover shadow-sm ring-2 ring-[#1c8be3]/15 group-hover:scale-105 transition duration-300"
+              />
+              <span class="font-extrabold text-xl tracking-tight leading-none whitespace-nowrap">
+                <span class="text-[#1c8be3]">Tekno</span><span class="text-[#eab308]">Temu</span>
+              </span>
+            </a>
+            <p class="mt-4 text-xs text-slate-500 leading-relaxed">
+              TeknoTemu Ecosystem | Aplikasi Praktis |<br />
+              Rekomendasi Tools AI &amp; Perangkat Kerja di
+              <a href="https://teknotemu.site" target="_blank" rel="noopener noreferrer" class="underline text-[#1c8be3] font-semibold">
+                teknotemu.site
+              </a>
+            </p>
+          </div>
+
+          <!-- Right 2 Columns -->
+          <div class="grid grid-cols-2 gap-12 sm:gap-20 text-xs font-semibold text-slate-800">
+            <div class="space-y-3">
+              <a href="./teknofinance/index.html" class="block hover:text-[#1c8be3] transition">TeknoFinance</a>
+              <a href="./teknokost/index.html" class="block hover:text-[#1c8be3] transition">TeknoKost</a>
+              <a href="./teknolife/index.html" class="block hover:text-[#1c8be3] transition">TeknoLife</a>
+            </div>
+            <div class="space-y-3">
+              <a data-teknonews-link href="https://teknotemu.site" target="_blank" rel="noopener noreferrer" class="block hover:text-[#1c8be3] transition">
+                TeknoNews
+              </a>
+              <a href="#produk" class="block hover:text-[#1c8be3] transition">Semua Produk (15)</a>
+              <a href="https://teknotemu.site" target="_blank" rel="noopener noreferrer" class="block text-[#1c8be3] hover:underline">
+                Tools AI &amp; Gear →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400">
+          <span>Copyright &copy; 2026 TeknoTemu. All rights reserved.</span>
+          <span>sales.teknotemu.site</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification untuk Coming Soon Waitlist -->
+    <div
+      id="waitlist-toast"
+      class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-xl text-xs sm:text-sm"
+    >
+      <div class="flex items-start gap-3">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-[#eab308] shrink-0 mt-0.5"></i>
+        <div>
+          <p id="toast-title" class="font-bold text-white"></p>
+          <p class="text-slate-300 text-xs mt-0.5">
+            Pantau update rilisnya di
+            <a href="https://teknotemu.site" target="_blank" rel="noopener noreferrer" class="underline text-[#eab308]">
+              teknotemu.site
+            </a>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ============================================================
+      // CONFIG — Sesuaikan jika URL TeknoNews atau WhatsApp berbeda
+      // ============================================================
+      const TEKNONEWS_URL = 'https://teknotemu.site';
+      const WHATSAPP_NUMBER = ''; // Opsional, isi misal '6281234567890' jika ingin tombol Coming Soon langsung ke WA
+
+      document.querySelectorAll('[data-teknonews-link]').forEach((el) => {
+        el.href = TEKNONEWS_URL;
+      });
+
+      // 1. GSAP + ScrollTrigger Choreography (Premium Motion)
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Top Scroll Progress Bar
+        gsap.to('#scroll-progress', {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.body,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.2,
+          },
+        });
+
+        // Hero Entrance Timeline (tanpa opacity:0 lock, selalu terlihat & langsung bergerak halus)
+        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform' } });
+        heroTl
+          .from('#beranda h1', { y: 28, duration: 0.7 })
+          .from('#beranda p', { y: 20, duration: 0.55 }, '-=0.45')
+          .from('#beranda .mt-8 a', { y: 18, scale: 0.94, stagger: 0.1, duration: 0.5, ease: 'back.out(1.6)' }, '-=0.35')
+          .from(
+            '#hero-mosaic .grid > div > *',
+            { scale: 0.88, y: 24, stagger: 0.07, duration: 0.65, ease: 'back.out(1.5)' },
+            '-=0.5'
+          );
+
+        // Hero Mosaic Scroll-Scrubbed Parallax (gerak beda kecepatan saat scroll)
+        gsap.to('.mosaic-col-1', {
+          y: -45,
+          ease: 'none',
+          scrollTrigger: { trigger: '#beranda', start: 'top top', end: 'bottom top', scrub: 1.2 },
+        });
+        gsap.to('.mosaic-col-2', {
+          y: 35,
+          ease: 'none',
+          scrollTrigger: { trigger: '#beranda', start: 'top top', end: 'bottom top', scrub: 1.2 },
+        });
+        gsap.to('.mosaic-col-3', {
+          y: -60,
+          ease: 'none',
+          scrollTrigger: { trigger: '#beranda', start: 'top top', end: 'bottom top', scrub: 1.2 },
+        });
+
+        // Smooth 3D Mouse Parallax on Hero Mosaic
+        const heroSection = document.getElementById('beranda');
+        const heroMosaic = document.getElementById('hero-mosaic');
+        if (heroSection && heroMosaic && window.matchMedia('(pointer: fine)').matches) {
+          const xTo = gsap.quickTo(heroMosaic, 'x', { duration: 0.6, ease: 'power3.out' });
+          const yTo = gsap.quickTo(heroMosaic, 'y', { duration: 0.6, ease: 'power3.out' });
+          const rXTo = gsap.quickTo(heroMosaic, 'rotationX', { duration: 0.6, ease: 'power3.out' });
+          const rYTo = gsap.quickTo(heroMosaic, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+
+          heroSection.addEventListener('mousemove', (e) => {
+            const rect = heroSection.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            xTo(nx * -22);
+            yTo(ny * -22);
+            rYTo(nx * 8);
+            rXTo(ny * -8);
+          });
+          heroSection.addEventListener('mouseleave', () => {
+            xTo(0);
+            yTo(0);
+            rXTo(0);
+            rYTo(0);
+          });
+        }
+
+        // Product Cards Alternating Spring Entrance
+        const cards = gsap.utils.toArray('.product-card');
+        cards.forEach((card, i) => {
+          const col = i % 3;
+          const fromX = col === 0 ? -32 : col === 2 ? 32 : 0;
+          gsap.from(card, {
+            x: fromX,
+            y: 42,
+            scale: 0.94,
+            duration: 0.7,
+            delay: (i % 3) * 0.07,
+            ease: 'back.out(1.35)',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 92%',
+              once: true,
+            },
+          });
+        });
+
+        // Floating Ecosystem Parallax (scrubbed saat scroll, tidak bentrok dengan from)
+        const ecoCards = gsap.utils.toArray('.float-card, .float-card-delay');
+        ecoCards.forEach((el, idx) => {
+          gsap.fromTo(
+            el,
+            { y: idx % 2 === 0 ? 32 : -20, scale: 0.94 },
+            {
+              y: idx % 2 === 0 ? -24 : 24,
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.2,
+              },
+            }
+          );
+        });
+
+        // Bento Grid Directional Entrance
+        const bentoCards = gsap.utils.toArray('#platform .grid > div');
+        bentoCards.forEach((card, idx) => {
+          gsap.from(card, {
+            x: idx % 2 === 0 ? -36 : 36,
+            y: 28,
+            scale: 0.95,
+            duration: 0.7,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 92%',
+              once: true,
+            },
+          });
+        });
+
+        // Testimonial Cards Horizontal Slide-In
+        gsap.from('#testimonial-track > div', {
+          x: 50,
+          scale: 0.96,
+          stagger: 0.1,
+          duration: 0.7,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: '#testimonial-track',
+            start: 'top 92%',
+            once: true,
+          },
+        });
+
+        window.addEventListener('load', () => ScrollTrigger.refresh());
+      }
+
+      // 2. Count-Up Animation
+      const countObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseInt(el.getAttribute('data-count-to'), 10);
+            let current = 0;
+            const stepTime = 45;
+            const timer = setInterval(() => {
+              current += 1;
+              el.textContent = current;
+              if (current >= target) {
+                el.textContent = target;
+                clearInterval(timer);
+              }
+            }, stepTime);
+            countObserver.unobserve(el);
+          });
+        },
+        { threshold: 0.5 }
+      );
+      document.querySelectorAll('[data-count-to]').forEach((el) => countObserver.observe(el));
+
+      // 3. Filter Katalog Produk dengan Animasi GSAP
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const productCards = document.querySelectorAll('.product-card');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          filterButtons.forEach((b) => {
+            b.classList.remove('bg-[#1c8be3]', 'text-white', 'shadow-sm');
+            b.classList.add('text-slate-600');
+          });
+          btn.classList.add('bg-[#1c8be3]', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+
+          const visibleCards = [];
+          productCards.forEach((card) => {
+            const status = card.getAttribute('data-status');
+            const show = filter === 'all' || status === filter;
+            if (show) {
+              card.classList.remove('hidden');
+              visibleCards.push(card);
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+
+          if (typeof gsap !== 'undefined' && visibleCards.length) {
+            gsap.fromTo(
+              visibleCards,
+              { y: 24, scale: 0.94, opacity: 0 },
+              { y: 0, scale: 1, opacity: 1, stagger: 0.05, duration: 0.45, ease: 'back.out(1.4)', overwrite: true }
+            );
+          }
+        });
+      });
+
+      // 5. Horizontal Testimonial Carousel
+      function scrollTestimonials(direction) {
+        const track = document.getElementById('testimonial-track');
+        if (!track) return;
+        track.scrollBy({ left: direction * 350, behavior: 'smooth' });
+      }
+
+      // 6. Handler Tombol Coming Soon
+      let toastTimer;
+      function requestWaitlist(productName) {
+        if (WHATSAPP_NUMBER) {
+          const text = encodeURIComponent(`Halo TeknoTemu, saya tertarik dan ingin dikabari saat ${productName} rilis.`);
+          window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener');
+          return;
+        }
+        const toast = document.getElementById('waitlist-toast');
+        const title = document.getElementById('toast-title');
+        title.textContent = `${productName} sedang disiapkan untuk Anda!`;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 4000);
+      }
+
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
